@@ -91,6 +91,7 @@ func _apply_deadzone(v: float, dz: float) -> float:
     return 0.0 if abs(v) < dz else v
     
 func fire_gun():
+    trigger_flash()
     var space := get_world_2d().direct_space_state
     var range = 2000
     var shot_trajectory = position + aim_dir * range
@@ -98,16 +99,34 @@ func fire_gun():
     query.collision_mask = 3 # TODO use something like ProjectSettings.get_setting("layer_names/2d_physics/layer_" + str(i))
     query.exclude = [get_rid()]
     var hit := space.intersect_ray(query)
-    var hit_pos: Vector2 = hit["position"]
-    var collider = hit["collider"]
+    if hit.has("position"):
+        var hit_pos: Vector2 = hit["position"]
+        var collider = hit["collider"]
+        
+        # TODO handle collider
+        
+        # TODO make player get the right bullet impact depending on equipped gun
+        # Create bullet impact if collider is wall
+        var bullet_impact = bullet_impact_scene.instantiate()
+        get_tree().current_scene.add_child(bullet_impact)
+        bullet_impact.position = hit_pos
     
-    # TODO handle collider
-    
-    # TODO make player get the right bullet impact depending on equipped gun
-    # Create bullet impact if collider is wall
-    var bullet_impact = bullet_impact_scene.instantiate()
-    get_tree().current_scene.add_child(bullet_impact)
-    bullet_impact.position = hit_pos
     
 func pickup_gun(_gun: Gun) -> void:
     sprite_2d.frame = 1
+
+
+# ------- TODO refactor
+func trigger_flash():
+    var flash_rect := get_tree().current_scene.get_node("PostFX/GunFlashRect")
+    var mat := flash_rect.material as ShaderMaterial
+    var uv = position / get_viewport_rect().size
+
+    mat.set_shader_parameter("gun_uv", uv)
+    mat.set_shader_parameter("gun_dir_uv", aim_dir)
+    mat.set_shader_parameter("flash", 1.0)
+
+    # fade out
+    create_tween().tween_property(
+        mat, "shader_parameter/flash", 0.0, 0.6
+    )
