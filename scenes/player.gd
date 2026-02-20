@@ -84,6 +84,5 @@ func _process_rotation(delta):
 func _apply_deadzone(v: float, dz: float) -> float:
     return 0.0 if abs(v) < dz else v
 
-func pickup_gun(gun: Gun) -> void:
-    $Sprite2D.frame = 1
-    
+func pickup_gun(_gun: Gun) -> void:
+    sprite_2d.frame = 1
