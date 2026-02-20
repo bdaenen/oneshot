@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b7mb2uiasixgu" path="res://assets/arena.webp" id="1_e05a3"]
 [ext_resource type="PackedScene" uid="uid://o3w8m05keg1n" path="res://scenes/Player.tscn" id="2_wl4x5"]
+[ext_resource type="PackedScene" uid="uid://dhimm4iafmxhj" path="res://scenes/PlayerManager.tscn" id="3_olpmc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_olpmc"]
 size = Vector2(40, 89)
@@ -33,4 +34,5 @@ shape = SubResource("RectangleShape2D_olpmc")
 position = Vector2(490, 255)
 shape = SubResource("RectangleShape2D_olpmc")
 
-[node name="Player" parent="." unique_id=568023689 instance=ExtResource("2_wl4x5")]
+[node name="PlayerManager" parent="." unique_id=1698202323 instance=ExtResource("3_olpmc")]
+player_scene = ExtResource("2_wl4x5")
