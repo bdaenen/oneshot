@@ -9,69 +9,69 @@ var device_to_player: Dictionary = {}
 var device_to_slot: Dictionary = {}
 
 func _ready() -> void:
-	Input.joy_connection_changed.connect(_on_joy_connection_changed)
+    Input.joy_connection_changed.connect(_on_joy_connection_changed)
 
 func _on_joy_connection_changed(device: int, connected: bool) -> void:
-	if connected:
-		# Optional: show "Press any button to join" UI for this device
-		return
+    if connected:
+        # Optional: show "Press any button to join" UI for this device
+        return
 
-	# Disconnected
-	if device_to_player.has(device):
-		var p: Node = device_to_player[device]
-		p.queue_free()
-		device_to_player.erase(device)
-		device_to_slot.erase(device)
+    # Disconnected
+    if device_to_player.has(device):
+        var p: Node = device_to_player[device]
+        p.queue_free()
+        device_to_player.erase(device)
+        device_to_slot.erase(device)
 
 func _input(event: InputEvent) -> void:
-	# Join on any button press from an unassigned device.
-	if event is InputEventJoypadButton:
-		var jb := event as InputEventJoypadButton
-		if jb.pressed:
-			if not device_to_player.has(jb.device):
-				_try_join(jb.device)
-				# swallow so UI doesn't also react
-				get_viewport().set_input_as_handled()
-				return
+    # Join on any button press from an unassigned device.
+    if event is InputEventJoypadButton:
+        var jb := event as InputEventJoypadButton
+        if jb.pressed:
+            if not device_to_player.has(jb.device):
+                _try_join(jb.device)
+                # swallow so UI doesn't also react
+                get_viewport().set_input_as_handled()
+                return
 
-	# Forward any controller event to the owning player
-	var dev = _event_device(event)
-	if dev != null and device_to_player.has(dev):
-		var p = device_to_player[dev]
-		# Call a method on the player to consume the event
-		p.handle_input_event(event)
-		get_viewport().set_input_as_handled()
+    # Forward any controller event to the owning player
+    var dev = _event_device(event)
+    if dev != null and device_to_player.has(dev):
+        var p = device_to_player[dev]
+        # Call a method on the player to consume the event
+        p.handle_input_event(event)
+        get_viewport().set_input_as_handled()
 
 func _event_device(event: InputEvent) -> Variant:
-	if event is InputEventJoypadButton:
-		return (event as InputEventJoypadButton).device
-	if event is InputEventJoypadMotion:
-		return (event as InputEventJoypadMotion).device
-	return null
+    if event is InputEventJoypadButton:
+        return (event as InputEventJoypadButton).device
+    if event is InputEventJoypadMotion:
+        return (event as InputEventJoypadMotion).device
+    return null
 
 func _try_join(device: int) -> void:
-	if device_to_player.size() >= max_players:
-		return
+    if device_to_player.size() >= max_players:
+        return
 
-	var slot := _next_free_slot()
-	if slot == -1:
-		return
+    var slot := _next_free_slot()
+    if slot == -1:
+        return
 
-	var p = player_scene.instantiate()
-	# Give the player its device id (and maybe a color/slot index)
-	p.device_id = device
-	p.player_slot = slot
+    var p = player_scene.instantiate()
+    # Give the player its device id (and maybe a color/slot index)
+    p.device_id = device
+    p.player_slot = slot
 
-	add_child(p)
+    add_child(p)
 
-	device_to_player[device] = p
-	device_to_slot[device] = slot
+    device_to_player[device] = p
+    device_to_slot[device] = slot
 
 func _next_free_slot() -> int:
-	var used := {}
-	for s in device_to_slot.values():
-		used[s] = true
-	for i in range(1, max_players + 1):
-		if not used.has(i):
-			return i
-	return -1
+    var used := {}
+    for s in device_to_slot.values():
+        used[s] = true
+    for i in range(1, max_players + 1):
+        if not used.has(i):
+            return i
+    return -1
