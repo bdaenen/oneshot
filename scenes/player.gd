@@ -3,6 +3,7 @@ class_name Player
 @export var device_id: int = -1
 @export var player_slot: int = 1
 @export var turn_speed := 12.0 # radians/sec; try 8..20
+@export var bullet_impact_scene: PackedScene  # TODO get this from the equipped gun
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
 # Snapback protection
@@ -43,6 +44,11 @@ func handle_input_event(event: InputEvent) -> void:
             aim_raw.x = jm.axis_value
         elif jm.axis == JOY_AXIS_RIGHT_Y:
             aim_raw.y = jm.axis_value
+
+        # Triggers
+        if jm.axis == JOY_AXIS_TRIGGER_RIGHT:
+            if jm.axis_value > 0:
+                fire_gun()
         elif jm.axis == JOY_AXIS_TRIGGER_LEFT and jm.axis_value >= TRIGGER_DEADZONE:
             dodge_queued = true
 
@@ -82,6 +88,25 @@ func _process_rotation(delta):
 
 func _apply_deadzone(v: float, dz: float) -> float:
     return 0.0 if abs(v) < dz else v
+
+func fire_gun():
+    var space := get_world_2d().direct_space_state
+    var range = 2000
+    var shot_trajectory = position + aim_dir * range
+    var query := PhysicsRayQueryParameters2D.create(position, shot_trajectory)
+    query.collision_mask = 3 # TODO use something like ProjectSettings.get_setting("layer_names/2d_physics/layer_" + str(i))
+    query.exclude = [get_rid()]
+    var hit := space.intersect_ray(query)
+    var hit_pos: Vector2 = hit["position"]
+    var collider = hit["collider"]
+
+    # TODO handle collider
+
+    # TODO make player get the right bullet impact depending on equipped gun
+    # Create bullet impact if collider is wall
+    var bullet_impact = bullet_impact_scene.instantiate()
+    get_tree().current_scene.add_child(bullet_impact)
+    bullet_impact.position = hit_pos
 
 func pickup_gun(_gun: Gun) -> void:
     sprite_2d.frame = 1

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://di8l0kh6sgaok"]
+
+[ext_resource type="Texture2D" uid="uid://35qxcer0pjkv" path="res://assets/spark.png" id="1_2nej4"]
+[ext_resource type="Script" uid="uid://pa1g1e38lng0" path="res://scenes/bullet_impact.gd" id="2_u7736"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u7736"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2nej4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="BulletImpact" type="Node2D" unique_id=232570188]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1522343228]
+position = Vector2(0, -2.000002)
+scale = Vector2(0.30722892, 0.31609195)
+sprite_frames = SubResource("SpriteFrames_u7736")
+frame_progress = 0.91249084
+script = ExtResource("2_u7736")
