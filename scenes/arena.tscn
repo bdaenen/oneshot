@@ -1,9 +1,36 @@
 [gd_scene format=3 uid="uid://cuwu1qg4n1am6"]
 
 [ext_resource type="Texture2D" uid="uid://b7mb2uiasixgu" path="res://assets/arena.webp" id="1_e05a3"]
+[ext_resource type="PackedScene" uid="uid://o3w8m05keg1n" path="res://scenes/Player.tscn" id="2_wl4x5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_olpmc"]
+size = Vector2(40, 89)
 
 [node name="Node2D" type="Node2D" unique_id=2098265542]
 
 [node name="Arena" type="Sprite2D" parent="." unique_id=1064501606]
+texture_filter = 1
 texture = ExtResource("1_e05a3")
 centered = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1429987703]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=504376318]
+position = Vector2(524, 286.5)
+shape = SubResource("RectangleShape2D_olpmc")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=888995073]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=380769644]
+position = Vector2(563, 257)
+shape = SubResource("RectangleShape2D_olpmc")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2" unique_id=136362528]
+position = Vector2(525, 232)
+shape = SubResource("RectangleShape2D_olpmc")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1451962305]
+position = Vector2(490, 255)
+shape = SubResource("RectangleShape2D_olpmc")
+
+[node name="Player" parent="." unique_id=568023689 instance=ExtResource("2_wl4x5")]
