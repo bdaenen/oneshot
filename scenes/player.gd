@@ -89,9 +89,6 @@ func _process_rotation(delta):
 
 func _apply_deadzone(v: float, dz: float) -> float:
     return 0.0 if abs(v) < dz else v
-
-func pickup_gun(gun: Gun) -> void:
-    $Sprite2D.frame = 1
     
 func fire_gun():
     var space := get_world_2d().direct_space_state
@@ -101,12 +98,16 @@ func fire_gun():
     query.collision_mask = 3 # TODO use something like ProjectSettings.get_setting("layer_names/2d_physics/layer_" + str(i))
     query.exclude = [get_rid()]
     var hit := space.intersect_ray(query)
-    print(hit)
     var hit_pos: Vector2 = hit["position"]
+    var collider = hit["collider"]
+    
+    # TODO handle collider
     
     # TODO make player get the right bullet impact depending on equipped gun
+    # Create bullet impact if collider is wall
     var bullet_impact = bullet_impact_scene.instantiate()
     get_tree().current_scene.add_child(bullet_impact)
     bullet_impact.position = hit_pos
     
-    
+func pickup_gun(_gun: Gun) -> void:
+    sprite_2d.frame = 1
