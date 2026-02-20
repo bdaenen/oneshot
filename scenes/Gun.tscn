@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cc8oxmqocw151"]
+
+[ext_resource type="Texture2D" uid="uid://bk2cdryyop4mv" path="res://assets/gun.png" id="1_gp53h"]
+[ext_resource type="Script" uid="uid://cxvbd6v2cjnhg" path="res://scenes/gun.gd" id="1_h5px7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gp53h"]
+size = Vector2(27, 15)
+
+[node name="Gun" type="Node2D" unique_id=2060638027]
+script = ExtResource("1_h5px7")
+
+[node name="Gun" type="Sprite2D" parent="." unique_id=765411866]
+texture = ExtResource("1_gp53h")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1636753494]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1457259503]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_gp53h")
