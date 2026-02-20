@@ -61,6 +61,7 @@ func _try_join(device: int) -> void:
     # Give the player its device id (and maybe a color/slot index)
     p.device_id = device
     p.player_slot = slot
+    p.global_position = Vector2(200, 200)
 
     add_child(p)
 

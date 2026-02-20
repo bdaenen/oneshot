@@ -9,6 +9,18 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_olpmc"]
 size = Vector2(40, 89)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ag8t"]
+size = Vector2(48, 543.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dpxgc"]
+size = Vector2(1073, 147.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oexds"]
+size = Vector2(52.5, 542.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_naajo"]
+size = Vector2(1077.5, 21)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7ft05"]
 size = Vector2(966, 339)
 
@@ -21,25 +33,41 @@ texture_filter = 1
 texture = ExtResource("1_e05a3")
 centered = false
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1429987703]
+[node name="Pillar" type="StaticBody2D" parent="." unique_id=1429987703]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=504376318]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pillar" unique_id=504376318]
 position = Vector2(524, 286.5)
 shape = SubResource("RectangleShape2D_olpmc")
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=888995073]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=380769644]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Pillar" unique_id=380769644]
 position = Vector2(563, 257)
 shape = SubResource("RectangleShape2D_olpmc")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2" unique_id=136362528]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Pillar" unique_id=136362528]
 position = Vector2(525, 232)
 shape = SubResource("RectangleShape2D_olpmc")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1451962305]
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Pillar" unique_id=1451962305]
 position = Vector2(490, 255)
 shape = SubResource("RectangleShape2D_olpmc")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=888995073]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=1172310693]
+position = Vector2(1055, 275)
+shape = SubResource("RectangleShape2D_4ag8t")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls" unique_id=1297133341]
+position = Vector2(538.5, 76.25)
+shape = SubResource("RectangleShape2D_dpxgc")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls" unique_id=1773212449]
+position = Vector2(28, 273.875)
+shape = SubResource("RectangleShape2D_oexds")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Walls" unique_id=1584913989]
+position = Vector2(543.25, 533.5)
+shape = SubResource("RectangleShape2D_naajo")
 
 [node name="PlayerManager" parent="." unique_id=1698202323 instance=ExtResource("3_olpmc")]
 player_scene = ExtResource("2_wl4x5")
