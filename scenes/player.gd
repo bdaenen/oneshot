@@ -2,24 +2,39 @@ extends CharacterBody2D
 class_name Player
 @export var device_id: int = -1
 @export var player_slot: int = 1
-@export var turn_speed := 12.0 # radians/sec; try 8..20
 @export var bullet_impact_scene: PackedScene  # TODO get this from the equipped gun
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var dodge_timer: Timer = $DodgeTimer
 
-# Snapback protection
-var reverse_block_angle := deg_to_rad(140.0)
-# If the angle diff is larger than the above deg, the input has to hit .75 of the axis.
-var reverse_min_strength := 0.75
+# --- Normal movement ---
+var move_speed := 260.0
+var move_accel := 2200.0
+var move_friction := 2600.0
+var move = Vector2.ZERO
+var last_move_dir := Vector2.RIGHT # defaults to right in case the first input is a dodge
 
-var move_x := 0.0
-var move_y := 0.0
+# --- Dodge ---
+var dodge_duration := 0.05
+var dodge_peak_speed := 750.0
+var dodge_end_speed := 250.0  # speed at the end of the dodge (often near move_speed)
+# var dodge_turn_lock := true   # don't change direction mid-dodge
+var dodge_queued := false
+var can_dodge := true
+var dodging := false
+var dodge_t := 0.0
+var dodge_dir := Vector2.ZERO
+
+# --- Aiming ---
 var aim_raw := Vector2.ZERO
 var aim_dir := Vector2.ZERO
+var turn_speed := 12.0 # radian/sec
+# Snapback protection
+var reverse_block_angle := deg_to_rad(140.0)
+var reverse_min_strength := 0.75
 
 var jump_queued := false
-var dodge_queued := true
 
-# Tuning
+# Deadzones
 const DEADZONE := 0.2
 const AIM_DEADZONE := 0.2
 const TRIGGER_DEADZONE := 0.15
@@ -37,9 +52,9 @@ func handle_input_event(event: InputEvent) -> void:
     if event is InputEventJoypadMotion:
         var jm := event as InputEventJoypadMotion
         if jm.axis == JOY_AXIS_LEFT_X:
-            move_x = _apply_deadzone(jm.axis_value, DEADZONE)
+            move.x = _apply_deadzone(jm.axis_value, DEADZONE)
         if jm.axis == JOY_AXIS_LEFT_Y:
-            move_y = _apply_deadzone(jm.axis_value, DEADZONE)
+            move.y = _apply_deadzone(jm.axis_value, DEADZONE)
         if jm.axis == JOY_AXIS_RIGHT_X:
             aim_raw.x = jm.axis_value
         elif jm.axis == JOY_AXIS_RIGHT_Y:
@@ -49,7 +64,7 @@ func handle_input_event(event: InputEvent) -> void:
         if jm.axis == JOY_AXIS_TRIGGER_RIGHT:
             if jm.axis_value > 0:
                 fire_gun()
-        elif jm.axis == JOY_AXIS_TRIGGER_LEFT and jm.axis_value >= TRIGGER_DEADZONE:
+        elif jm.axis == JOY_AXIS_TRIGGER_LEFT and jm.axis_value >= TRIGGER_DEADZONE and can_dodge:
             dodge_queued = true
 
     if event is InputEventJoypadButton:
@@ -57,15 +72,62 @@ func handle_input_event(event: InputEvent) -> void:
         if jb.button_index == JOY_BUTTON_A and jb.pressed:
             jump_queued = true
 
-
 func _physics_process(delta: float) -> void:
-    _process_movement(delta)
+    if dodging:
+        print('dodging')
+        _process_dodge(delta)
+    else:
+        _process_movement(delta)
     _process_rotation(delta)
+    if dodge_queued == true:
+        _start_dodge()
     move_and_slide()
 
-func _process_movement(_delta):
-    var movement_input := Vector2(move_x, move_y)
-    velocity = lerp(velocity, movement_input * 300, 1.0)
+func _process_movement(delta):
+    var desired : Vector2 = move * move_speed
+    
+    if move.length() > 0.01:
+        velocity = velocity.move_toward(desired, move_accel * delta)
+    else:
+        velocity = velocity.move_toward(Vector2.ZERO, move_friction * delta)
+    #if (move.length() > 0.1):
+        #last_move_dir = move.normalized()
+#
+    #velocity = lerp(velocity, move * 300, 1.0)
+
+func _process_dodge(delta) -> void:
+    dodge_t += delta
+    var t := dodge_t / dodge_duration
+
+    if t >= 1.0:
+        print('dodge done')
+        dodging = false
+        return
+
+    print('dodging')
+    # Ease-out speed curve: fast at start, smoothly decays.
+    # You can swap this for a Curve resource if you want more control.
+    var k := _ease_out_cubic(t) # 1 -> 0 progression handled below
+    var speed : float = lerp(dodge_peak_speed, dodge_end_speed, 1.0 - k)
+
+    velocity = dodge_dir * speed
+    
+func _start_dodge() -> void:
+    print('start')
+    can_dodge = false
+    dodge_queued = false
+    dodge_timer.start()
+    # Choose dodge direction priority: move -> aim -> last_move
+    var dir := Vector2.ZERO
+    if move.length() > 0.2:
+        dir = move.normalized()
+    elif aim_dir.length() > 0.0:
+        dir = aim_dir.normalized()
+    else:
+        dir = last_move_dir.normalized()
+    dodging = true
+    dodge_t = 0.0
+    dodge_dir = dir
 
 func _process_rotation(delta):
     var v := aim_raw
@@ -110,3 +172,10 @@ func fire_gun():
 
 func pickup_gun(_gun: Gun) -> void:
     sprite_2d.frame = 1
+
+func _on_dodge_timer_timeout() -> void:
+    can_dodge = true
+
+func _ease_out_cubic(t: float) -> float:
+    var u := 1.0 - t
+    return 1.0 - (u * u * u)

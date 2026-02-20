@@ -20,3 +20,10 @@ hframes = 5
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=525641168]
 position = Vector2(-3, 0)
 shape = SubResource("CircleShape2D_v6fml")
+
+[node name="DodgeTimer" type="Timer" parent="." unique_id=1885265574]
+process_callback = 0
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="DodgeTimer" to="." method="_on_dodge_timer_timeout"]
