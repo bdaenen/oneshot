@@ -9,6 +9,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_olpmc"]
 size = Vector2(40, 89)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ft05"]
+size = Vector2(966, 339)
+
 [node name="Node2D" type="Node2D" unique_id=2098265542]
 script = ExtResource("1_olpmc")
 gun_scene = ExtResource("2_xdvfk")
@@ -40,3 +43,13 @@ shape = SubResource("RectangleShape2D_olpmc")
 
 [node name="PlayerManager" parent="." unique_id=1698202323 instance=ExtResource("3_olpmc")]
 player_scene = ExtResource("2_wl4x5")
+
+[node name="GunSpawnArea" type="Area2D" parent="." unique_id=1372601666]
+position = Vector2(543, 324)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GunSpawnArea" unique_id=1885824829]
+shape = SubResource("RectangleShape2D_7ft05")
+disabled = true
+metadata/_edit_lock_ = true
