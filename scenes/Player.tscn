@@ -20,3 +20,6 @@ hframes = 5
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=525641168]
 position = Vector2(-3, 0)
 shape = SubResource("CircleShape2D_v6fml")
+
+[node name="ShotCooldown" type="Timer" parent="." unique_id=1978771320]
+one_shot = true

@@ -5,6 +5,7 @@ class_name Player
 @export var turn_speed := 12.0 # radians/sec; try 8..20
 @export var bullet_impact_scene: PackedScene  # TODO get this from the equipped gun
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var shot_cooldown: Timer = $ShotCooldown  # Make sure we always have some cooldown even if gun respawns on top of the player
 
 # Snapback protection
 var reverse_block_angle := deg_to_rad(140.0)
@@ -91,25 +92,27 @@ func _apply_deadzone(v: float, dz: float) -> float:
     return 0.0 if abs(v) < dz else v
     
 func fire_gun():
-    trigger_flash()
-    var space := get_world_2d().direct_space_state
-    var range = 2000
-    var shot_trajectory = position + aim_dir * range
-    var query := PhysicsRayQueryParameters2D.create(position, shot_trajectory)
-    query.collision_mask = 3 # TODO use something like ProjectSettings.get_setting("layer_names/2d_physics/layer_" + str(i))
-    query.exclude = [get_rid()]
-    var hit := space.intersect_ray(query)
-    if hit.has("position"):
-        var hit_pos: Vector2 = hit["position"]
-        var collider = hit["collider"]
-        
-        # TODO handle collider
-        
-        # TODO make player get the right bullet impact depending on equipped gun
-        # Create bullet impact if collider is wall
-        var bullet_impact = bullet_impact_scene.instantiate()
-        get_tree().current_scene.add_child(bullet_impact)
-        bullet_impact.position = hit_pos
+    if shot_cooldown.is_stopped():
+        trigger_flash()
+        var space := get_world_2d().direct_space_state
+        var range = 2000
+        var shot_trajectory = position + aim_dir * range
+        var query := PhysicsRayQueryParameters2D.create(position, shot_trajectory)
+        query.collision_mask = 3 # TODO use something like ProjectSettings.get_setting("layer_names/2d_physics/layer_" + str(i))
+        query.exclude = [get_rid()]
+        var hit := space.intersect_ray(query)
+        if hit.has("position"):
+            var hit_pos: Vector2 = hit["position"]
+            var collider = hit["collider"]
+            
+            # TODO handle collider
+            
+            # TODO make player get the right bullet impact depending on equipped gun
+            # Create bullet impact if collider is wall
+            var bullet_impact = bullet_impact_scene.instantiate()
+            get_tree().current_scene.add_child(bullet_impact)
+            bullet_impact.position = hit_pos
+        shot_cooldown.start()
     
     
 func pickup_gun(_gun: Gun) -> void:
