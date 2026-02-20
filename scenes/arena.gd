@@ -25,6 +25,6 @@ func spawn_gun():
     gun_instance.position = Vector2(random_x, random_y)
 
 func _on_gun_pickup(body: Node2D):
-    gun_instance.queue_free()
     var player: Player = body as Player
-    player.pickup_gun()
+    player.pickup_gun(gun_instance)
+    gun_instance.queue_free()

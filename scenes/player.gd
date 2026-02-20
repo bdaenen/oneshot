@@ -2,16 +2,27 @@ extends CharacterBody2D
 class_name Player
 @export var device_id: int = -1
 @export var player_slot: int = 1
+@export var turn_speed := 12.0 # radians/sec; try 8..20
+@onready var sprite_2d: Sprite2D = $Sprite2D
+
+# Snapback protection
+var reverse_block_angle := deg_to_rad(140.0)
+# If the angle diff is larger than the above deg, the input has to hit .75 of the axis.
+var reverse_min_strength := 0.75
 
 var move_x := 0.0
 var move_y := 0.0
+var aim_raw := Vector2.ZERO
+var aim_dir := Vector2.ZERO
+
 var jump_queued := false
 
 # Tuning
 const DEADZONE := 0.2
+const AIM_DEADZONE := 0.2
 
 func handle_input_event(event: InputEvent) -> void:
-    # Safety: ignore events not for us (in case you call directly elsewhere)
+    # Make sure we only handle events meant for us
     var dev := -2
     if event is InputEventJoypadButton:
         dev = (event as InputEventJoypadButton).device
@@ -20,31 +31,59 @@ func handle_input_event(event: InputEvent) -> void:
     if dev != device_id:
         return
 
-    # Example mapping: left stick X
     if event is InputEventJoypadMotion:
         var jm := event as InputEventJoypadMotion
-        # JOY_AXIS_LEFT_X is a built-in constant in Godot
         if jm.axis == JOY_AXIS_LEFT_X:
             move_x = _apply_deadzone(jm.axis_value, DEADZONE)
         if jm.axis == JOY_AXIS_LEFT_Y:
             move_y = _apply_deadzone(jm.axis_value, DEADZONE)
+        if jm.axis == JOY_AXIS_RIGHT_X:
+            aim_raw.x = jm.axis_value
+        elif jm.axis == JOY_AXIS_RIGHT_Y:
+            aim_raw.y = jm.axis_value
 
-    # Example mapping: A button to jump
     if event is InputEventJoypadButton:
         var jb := event as InputEventJoypadButton
-        # JOY_BUTTON_A is a built-in constant
         if jb.button_index == JOY_BUTTON_A and jb.pressed:
             jump_queued = true
 
-func _physics_process(_dt: float) -> void:
-    # Use move_x, jump_queued to drive movement
+func _physics_process(delta: float) -> void:
+    _process_movement(delta)
+    #_process_rotation(delta)
+    var v := aim_raw
+
+    if v.length() >= AIM_DEADZONE:
+        aim_dir = v.normalized()
+
+    var strength := v.length()
+
+    if strength >= AIM_DEADZONE:
+        var candidate := v / strength
+        var angle_diff = abs(wrapf(candidate.angle() - aim_dir.angle(), -PI, PI))
+
+        # If it looks like an almost-opposite direction but not strongly pushed, ignore it.
+        if angle_diff > reverse_block_angle and strength < reverse_min_strength:
+            pass
+        else:
+            aim_dir = candidate
+            rotation = lerp_angle(rotation, aim_dir.angle() + PI/2, clamp(turn_speed * delta, 0.0, 1.0))
+    move_and_slide()
+
+func _process_movement(_delta):
     var movement_input := Vector2(move_x, move_y)
     velocity = lerp(velocity, movement_input * 300, 1.0)
-    move_and_slide()
+
+func _process_rotation(delta):
+    var v := aim_raw
+
+    if v.length() >= AIM_DEADZONE:
+        aim_dir = v.normalized()
+
+    rotation = lerp_angle(rotation, aim_dir.angle() + PI/2, clamp(turn_speed * delta, 0.0, 1.0))
 
 func _apply_deadzone(v: float, dz: float) -> float:
     return 0.0 if abs(v) < dz else v
 
-
-func pickup_gun() -> void:
-    print('I HAVE ZE GUN')
+func pickup_gun(gun: Gun) -> void:
+    $Sprite2D.frame = 1
+    
