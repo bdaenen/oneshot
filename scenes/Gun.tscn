@@ -12,8 +12,11 @@ script = ExtResource("1_h5px7")
 [node name="Gun" type="Sprite2D" parent="." unique_id=765411866]
 texture = ExtResource("1_gp53h")
 
-[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1636753494]
+[node name="Area2D" type="Area2D" parent="." unique_id=933282141]
+collision_layer = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1457259503]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1457259503]
 position = Vector2(-0.5, 0.5)
 shape = SubResource("RectangleShape2D_gp53h")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_animatable_body_2d_body_entered"]

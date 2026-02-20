@@ -1,5 +1,5 @@
 extends CharacterBody2D
-
+class_name Player
 @export var device_id: int = -1
 @export var player_slot: int = 1
 
@@ -45,3 +45,7 @@ func _physics_process(_dt: float) -> void:
 
 func _apply_deadzone(v: float, dz: float) -> float:
     return 0.0 if abs(v) < dz else v
+
+
+func pickup_gun() -> void:
+    print('I HAVE ZE GUN')
