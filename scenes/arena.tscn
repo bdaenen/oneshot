@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://cc8oxmqocw151" path="res://scenes/Gun.tscn" id="2_xdvfk"]
 [ext_resource type="PackedScene" uid="uid://dhimm4iafmxhj" path="res://scenes/PlayerManager.tscn" id="3_olpmc"]
 [ext_resource type="Material" uid="uid://0o01yyrqugre" path="res://shaders/gunflash.tres" id="6_4ag8t"]
+[ext_resource type="PackedScene" uid="uid://dxtxcbeof5y0w" path="res://scenes/GunSpawnArea.tscn" id="6_dpxgc"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oexds"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_olpmc"]
 size = Vector2(40, 89)
@@ -22,15 +25,22 @@ size = Vector2(52.5, 542.25)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_naajo"]
 size = Vector2(1077.5, 21)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ft05"]
-size = Vector2(966, 339)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_41jku"]
+size = Vector2(400, 350)
 
-[node name="Node2D" type="Node2D" unique_id=2098265542]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k1k1x"]
+size = Vector2(430, 350)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ajq0i"]
+size = Vector2(130, 160)
+
+[node name="Arena" type="Node2D" unique_id=2098265542]
 script = ExtResource("1_olpmc")
 gun_scene = ExtResource("2_xdvfk")
 
-[node name="Arena" type="Sprite2D" parent="." unique_id=1064501606]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1064501606]
 texture_filter = 1
+material = SubResource("CanvasItemMaterial_oexds")
 texture = ExtResource("1_e05a3")
 centered = false
 
@@ -75,21 +85,26 @@ shape = SubResource("RectangleShape2D_naajo")
 [node name="PlayerManager" parent="." unique_id=1698202323 instance=ExtResource("3_olpmc")]
 player_scene = ExtResource("2_wl4x5")
 
-[node name="GunSpawnArea" type="Area2D" parent="." unique_id=1372601666]
-position = Vector2(543, 324)
-collision_layer = 0
-collision_mask = 0
+[node name="GunSpawnLocations" type="Node2D" parent="." unique_id=982168393]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GunSpawnArea" unique_id=1885824829]
-shape = SubResource("RectangleShape2D_7ft05")
-disabled = true
-metadata/_edit_lock_ = true
+[node name="GunSpawnArea" parent="GunSpawnLocations" unique_id=2040123988 instance=ExtResource("6_dpxgc")]
+position = Vector2(262, 334)
+shape = SubResource("RectangleShape2D_41jku")
+
+[node name="GunSpawnArea2" parent="GunSpawnLocations" unique_id=343466814 instance=ExtResource("6_dpxgc")]
+position = Vector2(807, 334)
+shape = SubResource("RectangleShape2D_k1k1x")
+
+[node name="GunSpawnArea3" parent="GunSpawnLocations" unique_id=1222709125 instance=ExtResource("6_dpxgc")]
+position = Vector2(526, 425)
+shape = SubResource("RectangleShape2D_ajq0i")
 
 [node name="Player" parent="." unique_id=568023689 instance=ExtResource("2_wl4x5")]
 position = Vector2(935, 216)
 
 [node name="PostFX" type="CanvasLayer" parent="." unique_id=1042094621]
 layer = 100
+visible = false
 
 [node name="GunFlashRect" type="ColorRect" parent="PostFX" unique_id=1662687436]
 material = ExtResource("6_4ag8t")

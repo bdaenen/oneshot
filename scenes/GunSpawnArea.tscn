@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dxtxcbeof5y0w"]
+
+[ext_resource type="Script" uid="uid://b1phicwnv1voc" path="res://scenes/gun_spawn_area.gd" id="1_lep8e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ft05"]
+size = Vector2(966, 339)
+
+[node name="GunSpawnArea" type="Area2D" unique_id=2040123988]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_lep8e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=508731390]
+shape = SubResource("RectangleShape2D_7ft05")
+disabled = true
+metadata/_edit_lock_ = true

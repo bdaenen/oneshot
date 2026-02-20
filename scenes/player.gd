@@ -157,8 +157,8 @@ func fire_gun():
     if shot_cooldown.is_stopped():
         trigger_flash()
         var space := get_world_2d().direct_space_state
-        var range = 2000
-        var shot_trajectory = position + aim_dir * range
+        var cast_range = 2000
+        var shot_trajectory = position + aim_dir * cast_range
         var query := PhysicsRayQueryParameters2D.create(position, shot_trajectory)
         query.collision_mask = 3 # TODO use something like ProjectSettings.get_setting("layer_names/2d_physics/layer_" + str(i))
         query.exclude = [get_rid()]
