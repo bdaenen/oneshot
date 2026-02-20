@@ -21,6 +21,9 @@ hframes = 5
 position = Vector2(-3, 0)
 shape = SubResource("CircleShape2D_v6fml")
 
+[node name="ShotCooldown" type="Timer" parent="." unique_id=1978771320]
+one_shot = true
+
 [node name="DodgeTimer" type="Timer" parent="." unique_id=1885265574]
 process_callback = 0
 wait_time = 3.0

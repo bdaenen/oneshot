@@ -5,6 +5,7 @@ class_name Player
 @export var bullet_impact_scene: PackedScene  # TODO get this from the equipped gun
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var dodge_timer: Timer = $DodgeTimer
+@onready var shot_cooldown: Timer = $ShotCooldown  # Make sure we always have some cooldown even if gun respawns on top of the player
 
 # --- Normal movement ---
 var move_speed := 260.0
@@ -12,6 +13,7 @@ var move_accel := 2200.0
 var move_friction := 2600.0
 var move = Vector2.ZERO
 var last_move_dir := Vector2.RIGHT # defaults to right in case the first input is a dodge
+
 
 # --- Dodge ---
 var dodge_duration := 0.05
@@ -85,7 +87,7 @@ func _physics_process(delta: float) -> void:
 
 func _process_movement(delta):
     var desired : Vector2 = move * move_speed
-    
+
     if move.length() > 0.01:
         velocity = velocity.move_toward(desired, move_accel * delta)
     else:
@@ -111,7 +113,7 @@ func _process_dodge(delta) -> void:
     var speed : float = lerp(dodge_peak_speed, dodge_end_speed, 1.0 - k)
 
     velocity = dodge_dir * speed
-    
+
 func _start_dodge() -> void:
     print('start')
     can_dodge = false
@@ -152,26 +154,47 @@ func _apply_deadzone(v: float, dz: float) -> float:
     return 0.0 if abs(v) < dz else v
 
 func fire_gun():
-    var space := get_world_2d().direct_space_state
-    var range = 2000
-    var shot_trajectory = position + aim_dir * range
-    var query := PhysicsRayQueryParameters2D.create(position, shot_trajectory)
-    query.collision_mask = 3 # TODO use something like ProjectSettings.get_setting("layer_names/2d_physics/layer_" + str(i))
-    query.exclude = [get_rid()]
-    var hit := space.intersect_ray(query)
-    var hit_pos: Vector2 = hit["position"]
-    var collider = hit["collider"]
+    if shot_cooldown.is_stopped():
+        trigger_flash()
+        var space := get_world_2d().direct_space_state
+        var range = 2000
+        var shot_trajectory = position + aim_dir * range
+        var query := PhysicsRayQueryParameters2D.create(position, shot_trajectory)
+        query.collision_mask = 3 # TODO use something like ProjectSettings.get_setting("layer_names/2d_physics/layer_" + str(i))
+        query.exclude = [get_rid()]
+        var hit := space.intersect_ray(query)
+        if hit.has("position"):
+            var hit_pos: Vector2 = hit["position"]
+            var collider = hit["collider"]
 
-    # TODO handle collider
+            # TODO handle collider
 
-    # TODO make player get the right bullet impact depending on equipped gun
-    # Create bullet impact if collider is wall
-    var bullet_impact = bullet_impact_scene.instantiate()
-    get_tree().current_scene.add_child(bullet_impact)
-    bullet_impact.position = hit_pos
+            # TODO make player get the right bullet impact depending on equipped gun
+            # Create bullet impact if collider is wall
+            var bullet_impact = bullet_impact_scene.instantiate()
+            get_tree().current_scene.add_child(bullet_impact)
+            bullet_impact.position = hit_pos
+        shot_cooldown.start()
 
+    
 func pickup_gun(_gun: Gun) -> void:
     sprite_2d.frame = 1
+
+
+# ------- TODO refactor
+func trigger_flash():
+    var flash_rect := get_tree().current_scene.get_node("PostFX/GunFlashRect")
+    var mat := flash_rect.material as ShaderMaterial
+    var uv = position / get_viewport_rect().size
+
+    mat.set_shader_parameter("gun_uv", uv)
+    mat.set_shader_parameter("gun_dir_uv", aim_dir)
+    mat.set_shader_parameter("flash", 1.0)
+
+    # fade out
+    create_tween().tween_property(
+        mat, "shader_parameter/flash", 0.0, 0.6
+    )
 
 func _on_dodge_timer_timeout() -> void:
     can_dodge = true

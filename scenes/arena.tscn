@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://o3w8m05keg1n" path="res://scenes/Player.tscn" id="2_wl4x5"]
 [ext_resource type="PackedScene" uid="uid://cc8oxmqocw151" path="res://scenes/Gun.tscn" id="2_xdvfk"]
 [ext_resource type="PackedScene" uid="uid://dhimm4iafmxhj" path="res://scenes/PlayerManager.tscn" id="3_olpmc"]
+[ext_resource type="Material" uid="uid://0o01yyrqugre" path="res://shaders/gunflash.tres" id="6_4ag8t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_olpmc"]
 size = Vector2(40, 89)
@@ -86,6 +87,17 @@ metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=568023689 instance=ExtResource("2_wl4x5")]
 position = Vector2(935, 216)
-device_id = null
-player_slot = null
-turn_speed = null
+
+[node name="PostFX" type="CanvasLayer" parent="." unique_id=1042094621]
+layer = 100
+
+[node name="GunFlashRect" type="ColorRect" parent="PostFX" unique_id=1662687436]
+material = ExtResource("6_4ag8t")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=193573701]
+anchor_mode = 0
