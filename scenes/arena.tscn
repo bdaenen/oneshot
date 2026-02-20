@@ -34,6 +34,7 @@ texture = ExtResource("1_e05a3")
 centered = false
 
 [node name="Pillar" type="StaticBody2D" parent="." unique_id=1429987703]
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pillar" unique_id=504376318]
 position = Vector2(524, 286.5)
@@ -52,6 +53,7 @@ position = Vector2(490, 255)
 shape = SubResource("RectangleShape2D_olpmc")
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=888995073]
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=1172310693]
 position = Vector2(1055, 275)
@@ -81,3 +83,9 @@ collision_mask = 0
 shape = SubResource("RectangleShape2D_7ft05")
 disabled = true
 metadata/_edit_lock_ = true
+
+[node name="Player" parent="." unique_id=568023689 instance=ExtResource("2_wl4x5")]
+position = Vector2(935, 216)
+device_id = null
+player_slot = null
+turn_speed = null
