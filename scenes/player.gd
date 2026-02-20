@@ -16,10 +16,12 @@ var aim_raw := Vector2.ZERO
 var aim_dir := Vector2.ZERO
 
 var jump_queued := false
+var dodge_queued := true
 
 # Tuning
 const DEADZONE := 0.2
 const AIM_DEADZONE := 0.2
+const TRIGGER_DEADZONE := 0.15
 
 func handle_input_event(event: InputEvent) -> void:
     # Make sure we only handle events meant for us
@@ -41,15 +43,25 @@ func handle_input_event(event: InputEvent) -> void:
             aim_raw.x = jm.axis_value
         elif jm.axis == JOY_AXIS_RIGHT_Y:
             aim_raw.y = jm.axis_value
+        elif jm.axis == JOY_AXIS_TRIGGER_LEFT and jm.axis_value >= TRIGGER_DEADZONE:
+            dodge_queued = true
 
     if event is InputEventJoypadButton:
         var jb := event as InputEventJoypadButton
         if jb.button_index == JOY_BUTTON_A and jb.pressed:
             jump_queued = true
 
+
 func _physics_process(delta: float) -> void:
     _process_movement(delta)
-    #_process_rotation(delta)
+    _process_rotation(delta)
+    move_and_slide()
+
+func _process_movement(_delta):
+    var movement_input := Vector2(move_x, move_y)
+    velocity = lerp(velocity, movement_input * 300, 1.0)
+
+func _process_rotation(delta):
     var v := aim_raw
 
     if v.length() >= AIM_DEADZONE:
@@ -67,19 +79,6 @@ func _physics_process(delta: float) -> void:
         else:
             aim_dir = candidate
             rotation = lerp_angle(rotation, aim_dir.angle() + PI/2, clamp(turn_speed * delta, 0.0, 1.0))
-    move_and_slide()
-
-func _process_movement(_delta):
-    var movement_input := Vector2(move_x, move_y)
-    velocity = lerp(velocity, movement_input * 300, 1.0)
-
-func _process_rotation(delta):
-    var v := aim_raw
-
-    if v.length() >= AIM_DEADZONE:
-        aim_dir = v.normalized()
-
-    rotation = lerp_angle(rotation, aim_dir.angle() + PI/2, clamp(turn_speed * delta, 0.0, 1.0))
 
 func _apply_deadzone(v: float, dz: float) -> float:
     return 0.0 if abs(v) < dz else v
