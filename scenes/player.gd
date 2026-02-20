@@ -24,7 +24,6 @@ func handle_input_event(event: InputEvent) -> void:
     if event is InputEventJoypadMotion:
         var jm := event as InputEventJoypadMotion
         # JOY_AXIS_LEFT_X is a built-in constant in Godot
-        print(jm.axis)
         if jm.axis == JOY_AXIS_LEFT_X:
             move_x = _apply_deadzone(jm.axis_value, DEADZONE)
         if jm.axis == JOY_AXIS_LEFT_Y:
