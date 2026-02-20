@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://o3w8m05keg1n"]
+
+[ext_resource type="Texture2D" uid="uid://d3tf7l2t0ucc6" path="res://assets/survivor character v4.2 spritesheet.png" id="1_p0vlq"]
+[ext_resource type="Script" uid="uid://cclafo2dfav8u" path="res://scenes/player.gd" id="1_v6fml"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v6fml"]
+radius = 18.0
+
+[node name="Player" type="CharacterBody2D" unique_id=568023689]
+script = ExtResource("1_v6fml")
+
+[node name="SurvivorCharacterV4_2Spritesheet" type="Sprite2D" parent="." unique_id=57080123]
+position = Vector2(-3, -8)
+texture = ExtResource("1_p0vlq")
+hframes = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=525641168]
+position = Vector2(-3, 0)
+shape = SubResource("CircleShape2D_v6fml")
