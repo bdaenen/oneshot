@@ -12,8 +12,7 @@ func _ready():
     var area_index: int = randi_range(0, gun_spawn_locations.get_child_count()-1)
     var spawn_area: GunSpawnArea = gun_spawn_locations.get_child(area_index)
     var spawn_location: Vector2 = spawn_area.get_random_location()
-    #gun_manager.spawn_gun(spawn_location)
-    gun_manager.spawn_gun(Vector2(-200, -200))
+    gun_manager.spawn_gun(spawn_location)
     GameEvents.player_hit.connect(_on_player_hit)
     
 func _process(_delta) -> void:
