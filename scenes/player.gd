@@ -9,6 +9,8 @@ class_name Player
 @onready var shot_cooldown: Timer = $ShotCooldown  # Make sure we always have some cooldown even if gun respawns on top of the player
 @onready var gun_origin: Node2D = $GunOrigin
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+@onready var spawn_shader_material := sprite_2d.material as ShaderMaterial
+    
 
 # --- Normal movement ---
 var move_speed := 260.0
@@ -77,6 +79,7 @@ func handle_input_event(event: InputEvent) -> void:
         var jb := event as InputEventJoypadButton
         if jb.button_index == JOY_BUTTON_A and jb.pressed:
             jump_queued = true
+            _play_spawn_animation()
 
 func _physics_process(delta: float) -> void:
     if dodging:
@@ -208,3 +211,11 @@ func _on_dodge_timer_timeout() -> void:
 func _ease_out_cubic(t: float) -> float:
     var u := 1.0 - t
     return 1.0 - (u * u * u)
+
+func _play_spawn_animation():
+    if !spawn_shader_material == null:
+        spawn_shader_material.set_shader_parameter("t", 0.0)
+        create_tween().tween_property(spawn_shader_material, "shader_parameter/t", 1.0, 0.35)
+    
+func _ready() -> void:
+    _play_spawn_animation()
