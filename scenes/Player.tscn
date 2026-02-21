@@ -16,10 +16,12 @@ bullet_impact_scene = ExtResource("2_3li8b")
 position = Vector2(-3, -8)
 texture = ExtResource("1_p0vlq")
 hframes = 5
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=525641168]
 position = Vector2(-3, 0)
 shape = SubResource("CircleShape2D_v6fml")
+metadata/_edit_lock_ = true
 
 [node name="ShotCooldown" type="Timer" parent="." unique_id=1978771320]
 one_shot = true
@@ -28,5 +30,8 @@ one_shot = true
 process_callback = 0
 wait_time = 3.0
 one_shot = true
+
+[node name="GunOrigin" type="Node2D" parent="." unique_id=1433647941]
+position = Vector2(13, -7)
 
 [connection signal="timeout" from="DodgeTimer" to="." method="_on_dodge_timer_timeout"]

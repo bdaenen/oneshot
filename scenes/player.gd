@@ -6,6 +6,7 @@ class_name Player
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var dodge_timer: Timer = $DodgeTimer
 @onready var shot_cooldown: Timer = $ShotCooldown  # Make sure we always have some cooldown even if gun respawns on top of the player
+@onready var gun_origin: Node2D = $GunOrigin
 
 # --- Normal movement ---
 var move_speed := 260.0
@@ -158,8 +159,8 @@ func fire_gun():
         trigger_flash()
         var space := get_world_2d().direct_space_state
         var cast_range = 2000
-        var shot_trajectory = position + aim_dir * cast_range
-        var query := PhysicsRayQueryParameters2D.create(position, shot_trajectory)
+        var shot_trajectory = gun_origin.global_position + aim_dir * cast_range
+        var query := PhysicsRayQueryParameters2D.create(gun_origin.global_position, shot_trajectory)
         query.collision_mask = 3 # TODO use something like ProjectSettings.get_setting("layer_names/2d_physics/layer_" + str(i))
         query.exclude = [get_rid()]
         var hit := space.intersect_ray(query)
