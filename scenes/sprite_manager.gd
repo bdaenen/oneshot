@@ -1,7 +1,7 @@
 extends Node2D
 
 @onready var body: Sprite2D = $Body
-@onready var head: Sprite2D = $Head
+@onready var head: AnimatedSprite2D = $Head
 @onready var foot_left: Sprite2D = $Feet/FootLeft
 @onready var foot_right: Sprite2D = $Feet/FootRight
 

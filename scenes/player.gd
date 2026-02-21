@@ -215,7 +215,7 @@ func pickup_gun(_gun: Gun) -> void:
     
 
 func kill() -> void:
-    # TODO: Add player death anim
+    animation_player.play("death")
     is_alive = false;
 
 # ------- TODO refactor
