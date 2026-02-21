@@ -3,10 +3,12 @@ class_name Player
 @export var device_id: int = -1
 @export var player_slot: int = 1
 @export var bullet_impact_scene: PackedScene  # TODO get this from the equipped gun
+
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var dodge_timer: Timer = $DodgeTimer
 @onready var shot_cooldown: Timer = $ShotCooldown  # Make sure we always have some cooldown even if gun respawns on top of the player
 @onready var gun_origin: Node2D = $GunOrigin
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
 # --- Normal movement ---
 var move_speed := 260.0
@@ -15,12 +17,10 @@ var move_friction := 2600.0
 var move = Vector2.ZERO
 var last_move_dir := Vector2.RIGHT # defaults to right in case the first input is a dodge
 
-
 # --- Dodge ---
 var dodge_duration := 0.05
 var dodge_peak_speed := 750.0
 var dodge_end_speed := 250.0  # speed at the end of the dodge (often near move_speed)
-# var dodge_turn_lock := true   # don't change direction mid-dodge
 var dodge_queued := false
 var can_dodge := true
 var dodging := false
@@ -35,6 +35,9 @@ var turn_speed := 12.0 # radian/sec
 var reverse_block_angle := deg_to_rad(140.0)
 var reverse_min_strength := 0.75
 
+# --- Fire ---
+var can_fire := false;
+
 var jump_queued := false
 
 # Deadzones
@@ -44,12 +47,12 @@ const TRIGGER_DEADZONE := 0.15
 
 func handle_input_event(event: InputEvent) -> void:
     # Make sure we only handle events meant for us
-    var dev := -2
+    var device := -2
     if event is InputEventJoypadButton:
-        dev = (event as InputEventJoypadButton).device
+        device = (event as InputEventJoypadButton).device
     elif event is InputEventJoypadMotion:
-        dev = (event as InputEventJoypadMotion).device
-    if dev != device_id:
+        device = (event as InputEventJoypadMotion).device
+    if device != device_id:
         return
 
     if event is InputEventJoypadMotion:
@@ -77,7 +80,6 @@ func handle_input_event(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
     if dodging:
-        print('dodging')
         _process_dodge(delta)
     else:
         _process_movement(delta)
@@ -175,15 +177,15 @@ func fire_gun():
             var bullet_impact = bullet_impact_scene.instantiate()
             get_tree().current_scene.add_child(bullet_impact)
             bullet_impact.position = hit_pos
-            GameEvents.gun_fired.emit(self, aim_dir, hit_pos, collider, 1.0)
+            GameEvents.gun_fired.emit(self, aim_dir, hit_pos, collider)
         shot_cooldown.start()
         # TODO: After firing the gun, the recoil is so strong that the gun goes flying, ricocheting off the walls.
-        # TODO: Make the gun only available for X seconds. After that, the gun decays.
+        # TODO: Make the gun only available for X seconds. After that, the gun autofires (nerve-induced).
 
     
 func pickup_gun(_gun: Gun) -> void:
     sprite_2d.frame = 1
-
+    can_fire = true
 
 # ------- TODO refactor
 func trigger_flash():

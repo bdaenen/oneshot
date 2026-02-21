@@ -1,6 +1,7 @@
 extends Node
 
-signal gun_fired(player: Player, shot_dir: Vector2, impact_pos: Vector2, impact_strength: float)
+@warning_ignore("unused_signal")
+signal gun_fired(player: Player, shot_dir: Vector2, impact_pos: Vector2, collider)
 
 signal player_hit(player_firing: Player, player_hit: Player, impact_pos: Vector2)
 
@@ -9,7 +10,6 @@ func _ready():
         func(_player_firing: Player, _player_hit: Player, _impact_pos: Vector2):
             stop(.05)
     )
-
 
 var _timer := 0.0
 var _restore_to := 1.0
