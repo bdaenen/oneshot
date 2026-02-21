@@ -131,5 +131,5 @@ func trigger_flash():
 
     # fade out
     create_tween().tween_property(
-        mat, "shader_parameter/flash", 0.0, 0.6
+        mat, "shader_parameter/flash", 0.0, 0.33
     )

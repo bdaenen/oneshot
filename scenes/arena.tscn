@@ -85,9 +85,6 @@ shape = SubResource("RectangleShape2D_7ft05")
 disabled = true
 metadata/_edit_lock_ = true
 
-[node name="Player" parent="." unique_id=568023689 instance=ExtResource("2_wl4x5")]
-position = Vector2(935, 216)
-
 [node name="PostFX" type="CanvasLayer" parent="." unique_id=1042094621]
 layer = 100
 
@@ -98,6 +95,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Player" parent="." unique_id=568023689 instance=ExtResource("2_wl4x5")]
+position = Vector2(935, 216)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=193573701]
 anchor_mode = 0
