@@ -1,0 +1,40 @@
+extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+    GameEvents.gun_fired.connect(func(_player, shot_dir, impact_pos, collider, impact_strength): play_gun_fired_sound(_player.global_position, impact_pos, collider))
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+    pass
+    
+func _play_sound_with_random_pitch(sound: AudioStreamPlayer, distance: float):
+    sound.pitch_scale = randf_range(0.8, 2.0)
+    sound.volume_db = -distance / 128
+    sound.play(0.0)
+
+func play_gun_fired_sound(player_pos: Vector2, impact_pos: Vector2, collider):
+    var gunshot_sound = null
+    if collider is Player:
+        gunshot_sound = $HeavyGunshot
+    else:
+        gunshot_sound = $NormalGunshot
+    _play_sound_with_random_pitch(gunshot_sound, 0.0)  # Gunshots always sound close
+    
+    # Since we raycast the impact sound is immediate. We could attach this to the player_hit event instead and make a separate wall_hit event
+    play_bullet_impact_sound(player_pos, impact_pos, collider)
+
+func play_bullet_impact_sound(player_pos: Vector2, impact_pos: Vector2, collider):
+    var impact_distance = (player_pos - impact_pos).length()
+    
+    var impact_sound = null
+    if collider is Player:
+        impact_sound = $FleshImpact
+        impact_distance = 0.0
+    else:
+        impact_sound = $WallImpact
+        
+    _play_sound_with_random_pitch(impact_sound, impact_distance)
+        

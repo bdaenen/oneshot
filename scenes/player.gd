@@ -175,7 +175,7 @@ func fire_gun():
             var bullet_impact = bullet_impact_scene.instantiate()
             get_tree().current_scene.add_child(bullet_impact)
             bullet_impact.position = hit_pos
-            GameEvents.gun_fired.emit(self, aim_dir, hit_pos, 1.0)
+            GameEvents.gun_fired.emit(self, aim_dir, hit_pos, collider, 1.0)
         shot_cooldown.start()
         # TODO: After firing the gun, the recoil is so strong that the gun goes flying, ricocheting off the walls.
         # TODO: Make the gun only available for X seconds. After that, the gun decays.

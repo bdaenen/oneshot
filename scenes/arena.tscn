@@ -8,6 +8,7 @@
 [ext_resource type="Material" uid="uid://0o01yyrqugre" path="res://shaders/gunflash.tres" id="6_4ag8t"]
 [ext_resource type="PackedScene" uid="uid://dxtxcbeof5y0w" path="res://scenes/GunSpawnArea.tscn" id="6_dpxgc"]
 [ext_resource type="PackedScene" uid="uid://bvxyxnunu211y" path="res://scenes/CameraShaker.tscn" id="8_oexds"]
+[ext_resource type="PackedScene" uid="uid://dtp1rmc1ijpen" path="res://scenes/AudioManager.tscn" id="9_naajo"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oexds"]
 
@@ -116,3 +117,5 @@ grow_vertical = 2
 position = Vector2(935, 216)
 
 [node name="CameraShaker" parent="." unique_id=1539169719 instance=ExtResource("8_oexds")]
+
+[node name="AudioManager" parent="." unique_id=1884667075 instance=ExtResource("9_naajo")]
