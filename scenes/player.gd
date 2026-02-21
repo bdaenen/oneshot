@@ -44,7 +44,7 @@ var reverse_min_strength := 0.75
 # --- Fire ---
 var can_fire := false;
 
-#var jump_queued := false
+var jump_queued := false
 
 # Deadzones
 const DEADZONE := 0.2
@@ -106,7 +106,6 @@ func _process_movement(delta):
 
     if (move):
         animation_player.speed_scale = velocity.length() / move_speed
-        print(animation_player.speed_scale)
         if move.x > 0:
             animation_player.play("walk-right")
         else:
@@ -132,7 +131,6 @@ func _process_dodge(delta) -> void:
     velocity = dodge_dir * speed
 
 func _start_dodge() -> void:
-    print('start')
     can_dodge = false
     dodge_queued = false
     dodge_timer.start()
