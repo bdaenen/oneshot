@@ -2,8 +2,11 @@ extends Node
 
 @warning_ignore("unused_signal")
 signal gun_fired(player: Player, shot_dir: Vector2, impact_pos: Vector2, collider)
+@warning_ignore("unused_signal")
+signal player_joined(device: int, player: Player);
 
 signal player_hit(player_firing: Player, player_hit: Player, impact_pos: Vector2)
+
 
 func _ready():
     player_hit.connect(

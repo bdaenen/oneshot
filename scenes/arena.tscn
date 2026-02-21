@@ -12,20 +12,21 @@
 [ext_resource type="PackedScene" uid="uid://bvxyxnunu211y" path="res://scenes/CameraShaker.tscn" id="8_oexds"]
 [ext_resource type="Script" uid="uid://c03vbgnfguu4t" path="res://scenes/gun_manager.gd" id="9_naajo"]
 [ext_resource type="PackedScene" uid="uid://byf2u7ljjfhtx" path="res://scenes/AudioManager.tscn" id="10_41jku"]
+[ext_resource type="PackedScene" uid="uid://bxlg7kwf032ni" path="res://scenes/gui/score_board.tscn" id="13_8vbsj"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oexds"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_olpmc"]
-size = Vector2(48, 87.5)
+size = Vector2(58, 92)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8vbsj"]
-size = Vector2(52, 68)
+size = Vector2(52, 71.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsx6r"]
-size = Vector2(33.5, 51)
+size = Vector2(42.75, 56.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ixwup"]
-size = Vector2(37, 84)
+size = Vector2(47, 105)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4ag8t"]
 size = Vector2(34, 532.375)
@@ -40,16 +41,16 @@ size = Vector2(35.25, 536.25)
 size = Vector2(958.75, 41.25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_41jku"]
-size = Vector2(330, 350)
+size = Vector2(304, 312)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k1k1x"]
-size = Vector2(333, 350)
+size = Vector2(207, 300)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ajq0i"]
-size = Vector2(240, 230)
+size = Vector2(240, 144)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a43o1"]
-size = Vector2(449, 120)
+size = Vector2(394, 120)
 
 [node name="Arena" type="Node2D" unique_id=2098265542]
 script = ExtResource("1_olpmc")
@@ -89,23 +90,19 @@ collision_mask = 7
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pillar" unique_id=504376318]
-visible = false
-position = Vector2(517, 263)
+position = Vector2(517, 276)
 shape = SubResource("RectangleShape2D_olpmc")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Pillar" unique_id=380769644]
-visible = false
-position = Vector2(570, 271)
+position = Vector2(568, 283.75)
 shape = SubResource("RectangleShape2D_8vbsj")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Pillar" unique_id=136362528]
-visible = false
-position = Vector2(618.25, 276.5)
+position = Vector2(611.375, 287.75)
 shape = SubResource("RectangleShape2D_xsx6r")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Pillar" unique_id=1451962305]
-visible = false
-position = Vector2(471.5, 257)
+position = Vector2(469.5, 263.5)
 shape = SubResource("RectangleShape2D_ixwup")
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=888995073]
@@ -164,27 +161,25 @@ position = Vector2(-2, 5)
 polygon = PackedVector2Array(919, 310, 887, 323, 875, 356, 874, 377, 923, 393)
 
 [node name="GunSpawnLocations" type="Node2D" parent="." unique_id=982168393]
-visible = false
 
 [node name="GunSpawnArea" parent="GunSpawnLocations" unique_id=2040123988 instance=ExtResource("6_dpxgc")]
-position = Vector2(284, 317)
+position = Vector2(269, 283)
 shape = SubResource("RectangleShape2D_41jku")
 
 [node name="GunSpawnArea2" parent="GunSpawnLocations" unique_id=343466814 instance=ExtResource("6_dpxgc")]
-position = Vector2(810, 318)
+position = Vector2(754, 286)
 shape = SubResource("RectangleShape2D_k1k1x")
 
 [node name="GunSpawnArea3" parent="GunSpawnLocations" unique_id=1222709125 instance=ExtResource("6_dpxgc")]
-position = Vector2(542, 433)
+position = Vector2(548, 412)
 shape = SubResource("RectangleShape2D_ajq0i")
 
 [node name="GunSpawnArea4" parent="GunSpawnLocations" unique_id=227412222 instance=ExtResource("6_dpxgc")]
-position = Vector2(538, 134)
+position = Vector2(483, 139)
 shape = SubResource("RectangleShape2D_a43o1")
 
 [node name="PostFX" type="CanvasLayer" parent="." unique_id=1042094621]
 layer = 100
-visible = false
 
 [node name="GunFlashRect" type="ColorRect" parent="PostFX" unique_id=1662687436]
 material = ExtResource("6_4ag8t")
@@ -204,3 +199,9 @@ script = ExtResource("9_naajo")
 gun_scene = ExtResource("2_xdvfk")
 
 [node name="AudioManager" parent="." unique_id=1884667075 instance=ExtResource("10_41jku")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=570856679]
+
+[node name="ScoreBoard" parent="CanvasLayer" unique_id=22598879 instance=ExtResource("13_8vbsj")]
+size_flags_horizontal = 3
+size_flags_vertical = 3

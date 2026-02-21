@@ -10,12 +10,13 @@ bounce = 1.0
 size = Vector2(33, 21)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h5px7"]
-size = Vector2(24, 14)
+size = Vector2(22, 13)
 
 [node name="Gun" type="RigidBody2D" unique_id=512415440]
 collision_layer = 8
 collision_mask = 7
 physics_material_override = SubResource("PhysicsMaterial_h5px7")
+contact_monitor = true
 max_contacts_reported = 2
 linear_damp = 2.0
 script = ExtResource("1_h5px7")
@@ -31,5 +32,13 @@ position = Vector2(-0.5, -0.5)
 shape = SubResource("RectangleShape2D_gp53h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=45955840]
-position = Vector2(-2, 0)
+position = Vector2(-1, 0.5)
 shape = SubResource("RectangleShape2D_h5px7")
+
+[node name="BadCollisionRespawnTimer" type="Timer" parent="." unique_id=618281053]
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_rigid_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_rigid_body_exited"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="." to="." method="_on_body_shape_exited"]

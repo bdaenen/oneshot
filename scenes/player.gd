@@ -12,9 +12,11 @@ class_name Player
 @onready var sprite_manager: Node2D = $SpriteManager
 @onready var hand: Sprite2D = $Hand
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var gun_sprite_2d: Sprite2D = $Hand/Sprite2D
 
 @onready var spawn_shader_material := sprite_2d.material as ShaderMaterial
 
+var is_alive: bool = true
 
 # --- Normal movement ---
 var move_speed := 260.0
@@ -53,7 +55,7 @@ const TRIGGER_DEADZONE := 0.1
 
 func handle_input_event(event: InputEvent) -> void:
     # Make sure we only handle events meant for us
-    var device := -2
+    var device := -2 # this means "no device". -1 is already taken for touch-emulated devices.
     if event is InputEventJoypadButton:
         device = (event as InputEventJoypadButton).device
     elif event is InputEventJoypadMotion:
@@ -61,6 +63,11 @@ func handle_input_event(event: InputEvent) -> void:
     if device != device_id:
         return
 
+    # If dead, don't handle input.
+    # We might want to add some handling for e.g. readying for the next round here.
+    if not is_alive:
+        return;
+        
     if event is InputEventJoypadMotion:
         var jm := event as InputEventJoypadMotion
         if jm.axis == JOY_AXIS_LEFT_X:
@@ -87,6 +94,9 @@ func handle_input_event(event: InputEvent) -> void:
             _play_spawn_animation()
 
 func _physics_process(delta: float) -> void:
+    if not is_alive:
+        return
+
     if dodging:
         _process_dodge(delta)
     else:
@@ -192,6 +202,7 @@ func fire_gun():
             bullet_impact.position = hit_pos
             GameEvents.gun_fired.emit(self, aim_dir, hit_pos, collider)
             can_fire = false
+            gun_sprite_2d.hide()
         shot_cooldown.start()
         # TODO: After firing the gun, the recoil is so strong that the gun goes flying, ricocheting off the walls.
         # TODO: Make the gun only available for X seconds. After that, the gun autofires (nerve-induced).
@@ -199,6 +210,12 @@ func fire_gun():
     
 func pickup_gun(_gun: Gun) -> void:
     can_fire = true
+    gun_sprite_2d.show()
+    
+
+func kill() -> void:
+    # TODO: Add player death anim
+    is_alive = false;
 
 # ------- TODO refactor
 func trigger_flash():

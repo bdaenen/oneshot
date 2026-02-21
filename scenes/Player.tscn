@@ -11,8 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://dwjqagaqxt7ha" path="res://assets/player/hand.png" id="7_6eyey"]
 [ext_resource type="Texture2D" uid="uid://bk2cdryyop4mv" path="res://assets/gun.png" id="10_6eyey"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_v6fml"]
-radius = 18.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6eyey"]
+height = 56.0
 
 [sub_resource type="Animation" id="Animation_khinc"]
 length = 0.001
@@ -103,7 +103,7 @@ tracks/6/keys = {
 
 [sub_resource type="Animation" id="Animation_6eyey"]
 resource_name = "idle"
-length = 0.13333334
+length = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -335,7 +335,7 @@ bullet_impact_scene = ExtResource("2_3li8b")
 
 [node name="ShadeSprite2D" type="Sprite2D" parent="." unique_id=559783065]
 modulate = Color(1, 1, 1, 0.4627451)
-position = Vector2(-1.9999998, 2)
+position = Vector2(-0.99999976, 6.0000005)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("3_bruh7")
 offset = Vector2(0, 8)
@@ -347,11 +347,6 @@ texture = ExtResource("1_p0vlq")
 hframes = 5
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=525641168]
-position = Vector2(-3, 0)
-shape = SubResource("CircleShape2D_v6fml")
-metadata/_edit_lock_ = true
-
 [node name="ShotCooldown" type="Timer" parent="." unique_id=1978771320]
 one_shot = true
 
@@ -361,6 +356,7 @@ wait_time = 3.0
 one_shot = true
 
 [node name="SpriteManager" type="Node2D" parent="." unique_id=210201069]
+position = Vector2(1, 5)
 scale = Vector2(2, 2)
 script = ExtResource("4_khinc")
 
@@ -385,9 +381,13 @@ texture = ExtResource("4_cw2d6")
 position = Vector2(1, 10)
 texture = ExtResource("4_cw2d6")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=525641168]
+shape = SubResource("CapsuleShape2D_6eyey")
+metadata/_edit_lock_ = true
+
 [node name="Hand" type="Sprite2D" parent="." unique_id=886026693]
-position = Vector2(-1.3825989, 0.24998856)
-rotation = 3.132866
+position = Vector2(-3.3825989, 0.24998856)
+rotation = 3.1415927
 scale = Vector2(2, 2)
 texture = ExtResource("7_6eyey")
 centered = false
@@ -399,10 +399,11 @@ scale = Vector2(0.5, 0.5)
 
 [node name="Sprite2D" type="Sprite2D" parent="Hand" unique_id=568232968]
 show_behind_parent = true
-position = Vector2(-15.799938, -2.1336827)
+position = Vector2(-15.799938, 1.3663163)
 scale = Vector2(0.33, 0.33)
 texture = ExtResource("10_6eyey")
 flip_h = true
+flip_v = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1492767378]
 libraries/ = SubResource("AnimationLibrary_6eyey")

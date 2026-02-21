@@ -1,4 +1,5 @@
 extends Node2D
+class_name PlayerManager 
 
 @export var player_scene: PackedScene
 @export var max_players := 4
@@ -10,6 +11,7 @@ var device_to_slot: Dictionary = {}
 
 func _ready() -> void:
     Input.joy_connection_changed.connect(_on_joy_connection_changed)
+    GameEvents.player_hit.connect(_on_player_hit)
 
 func _on_joy_connection_changed(device: int, connected: bool) -> void:
     if connected:
@@ -76,3 +78,17 @@ func _next_free_slot() -> int:
         if not used.has(i):
             return i
     return -1
+
+# signal player_hit(player_firing: Player, player_hit: Player, impact_pos: Vector2)
+func _on_player_hit(player_firing: Player, player_hit: Player, _impact_pos: Vector2) -> void:
+    player_hit.kill()
+
+func get_player_count() -> int:
+    return device_to_player.size()
+
+func get_player_alive_count() -> int:
+    var count = 0
+    for player in device_to_player.values():
+        if player.is_alive == true:
+            count += 1
+    return count
