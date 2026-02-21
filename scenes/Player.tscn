@@ -10,9 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://bdv8dyav6u60j" path="res://assets/player/head.png" id="6_bruh7"]
 [ext_resource type="Material" uid="uid://cu3eogxqwchsy" path="res://shaders/hue.tres" id="6_d3wef"]
 [ext_resource type="Texture2D" uid="uid://dwjqagaqxt7ha" path="res://assets/player/hand.png" id="7_6eyey"]
-[ext_resource type="Texture2D" uid="uid://bqypii6ccu618" path="res://assets/player/head_blink.png" id="9_lkdrv"]
+[ext_resource type="Texture2D" uid="uid://dr73xxyq6hm4i" path="res://assets/player/head_blink.png" id="9_lkdrv"]
 [ext_resource type="Texture2D" uid="uid://bk2cdryyop4mv" path="res://assets/gun.png" id="10_6eyey"]
-[ext_resource type="Texture2D" uid="uid://uq23tp2bjr0h" path="res://assets/player/head_dead.png" id="10_p7iby"]
+[ext_resource type="Texture2D" uid="uid://cim7u1ap6yq40" path="res://assets/player/head_dead.png" id="10_p7iby"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_0rnld"]
 animations = [{

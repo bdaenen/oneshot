@@ -216,6 +216,8 @@ func pickup_gun(_gun: Gun) -> void:
 
 func kill() -> void:
     animation_player.play("death")
+    collision_shape_2d.disabled = true
+    z_index = 0
     is_alive = false;
 
 # ------- TODO refactor
@@ -246,6 +248,7 @@ func _play_spawn_animation():
         create_tween().tween_property(spawn_shader_material, "shader_parameter/t", 1.0, 0.35)
 
 func _ready() -> void:
+    z_index = 1
     # Set the color of the body according to the player index
     var player_hue: float = (player_slot / 4.0) - 1.0
     print("Setting player " + str(player_slot) + " hue to " + str(player_hue))
