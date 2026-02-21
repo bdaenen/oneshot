@@ -21,7 +21,7 @@ func _ready() -> void:
     _noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
     _noise.frequency = 0.8
     _noise.seed = randi()
-    GameEvents.gun_fired.connect(func(_player, shot_dir, impact_pos, impact_strength): consequential_shot(shot_dir, impact_pos, impact_strength))
+    GameEvents.gun_fired.connect(func(_player, shot_dir, impact_pos): consequential_shot(shot_dir, impact_pos))
     GameEvents.player_hit.connect(func(_firing_player, _hit_player, impact_point: Vector2): impact_shake(impact_point))
     # impact_pos: Vector2, kick_px: float, trauma_amount: float
 

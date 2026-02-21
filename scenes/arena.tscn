@@ -8,6 +8,7 @@
 [ext_resource type="Material" uid="uid://0o01yyrqugre" path="res://shaders/gunflash.tres" id="6_4ag8t"]
 [ext_resource type="PackedScene" uid="uid://dxtxcbeof5y0w" path="res://scenes/GunSpawnArea.tscn" id="6_dpxgc"]
 [ext_resource type="PackedScene" uid="uid://bvxyxnunu211y" path="res://scenes/CameraShaker.tscn" id="8_oexds"]
+[ext_resource type="Script" uid="uid://c03vbgnfguu4t" path="res://scenes/gun_manager.gd" id="9_naajo"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oexds"]
 
@@ -37,7 +38,6 @@ size = Vector2(130, 160)
 
 [node name="Arena" type="Node2D" unique_id=2098265542]
 script = ExtResource("1_olpmc")
-gun_scene = ExtResource("2_xdvfk")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1064501606]
 texture_filter = 1
@@ -116,3 +116,7 @@ grow_vertical = 2
 position = Vector2(935, 216)
 
 [node name="CameraShaker" parent="." unique_id=1539169719 instance=ExtResource("8_oexds")]
+
+[node name="GunManager" type="Node2D" parent="." unique_id=460775649]
+script = ExtResource("9_naajo")
+gun_scene = ExtResource("2_xdvfk")
