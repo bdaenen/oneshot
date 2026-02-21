@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://bx7jrhq5cmbgv"]
+
+[ext_resource type="FontFile" uid="uid://cib61gypod66" path="res://assets/fonts/04B_03__.TTF" id="1_md3hf"]
+
+[resource]
+default_font = ExtResource("1_md3hf")

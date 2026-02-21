@@ -3,27 +3,36 @@ class_name PlayerManager
 
 @export var player_scene: PackedScene
 @export var max_players := 4
+@onready var player_join_message: PlayerJoinMessage = $PlayerJoinMessage
 
 # device_id -> player instance
 var device_to_player: Dictionary = {}
 # device_id -> slot index (1..max_players), optional
 var device_to_slot: Dictionary = {}
+var num_connected_controllers = 0
 
 func _ready() -> void:
     Input.joy_connection_changed.connect(_on_joy_connection_changed)
     GameEvents.player_hit.connect(_on_player_hit)
+    
+func _process(_delta: float) -> void:
+    if len(device_to_player.keys()) < num_connected_controllers:
+        player_join_message.display(true)
+    else:
+        player_join_message.display(false)
 
 func _on_joy_connection_changed(device: int, connected: bool) -> void:
     if connected:
-        # Optional: show "Press any button to join" UI for this device
-        return
-
-    # Disconnected
-    if device_to_player.has(device):
-        var p: Node = device_to_player[device]
-        p.queue_free()
-        device_to_player.erase(device)
-        device_to_slot.erase(device)
+        num_connected_controllers += 1
+    else:
+        num_connected_controllers -= 1;
+        
+        # Disconnected
+        if device_to_player.has(device):
+            var p: Node = device_to_player[device]
+            p.queue_free()
+            device_to_player.erase(device)
+            device_to_slot.erase(device)
 
 func _input(event: InputEvent) -> void:
     # Join on any button press from an unassigned device.
