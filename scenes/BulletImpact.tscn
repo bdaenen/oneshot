@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://di8l0kh6sgaok"]
 
 [ext_resource type="Texture2D" uid="uid://35qxcer0pjkv" path="res://assets/spark.png" id="1_2nej4"]
-[ext_resource type="Script" uid="uid://pa1g1e38lng0" path="res://scenes/bullet_impact.gd" id="2_u7736"]
+[ext_resource type="Script" path="res://scenes/bullet_impact.gd" id="2_u7736"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u7736"]
 animations = [{
