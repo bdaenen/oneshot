@@ -7,8 +7,12 @@ class_name Player
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var dodge_timer: Timer = $DodgeTimer
 @onready var shot_cooldown: Timer = $ShotCooldown  # Make sure we always have some cooldown even if gun respawns on top of the player
-@onready var gun_origin: Node2D = $GunOrigin
+@onready var gun_origin: Node2D = $Hand/GunOrigin
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+@onready var sprite_manager: Node2D = $SpriteManager
+@onready var hand: Sprite2D = $Hand
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
 
 # --- Normal movement ---
 var move_speed := 260.0
@@ -96,6 +100,16 @@ func _process_movement(delta):
         velocity = velocity.move_toward(desired, move_accel * delta)
     else:
         velocity = velocity.move_toward(Vector2.ZERO, move_friction * delta)
+    
+    if (move):
+        animation_player.speed_scale = velocity.length() / move_speed
+        print(animation_player.speed_scale)
+        if move.x > 0:
+            animation_player.play("walk-right")
+        else:
+            animation_player.play("walk-left")
+    else:
+        animation_player.play("idle")
     #if (move.length() > 0.1):
         #last_move_dir = move.normalized()
 #
@@ -149,13 +163,13 @@ func _process_rotation(delta):
             pass
         else:
             aim_dir = candidate
-            rotation = lerp_angle(rotation, aim_dir.angle() + PI/2, clamp(turn_speed * delta, 0.0, 1.0))
+            hand.rotation = lerp_angle(hand.rotation, aim_dir.angle() + PI, clamp(turn_speed * delta, 0.0, 1.0))
 
 func _apply_deadzone(v: float, dz: float) -> float:
     return 0.0 if abs(v) < dz else v
 
 func fire_gun():
-    if shot_cooldown.is_stopped():
+    if shot_cooldown.is_stopped() and can_fire:
         trigger_flash()
         var space := get_world_2d().direct_space_state
         var cast_range = 2000
@@ -183,7 +197,7 @@ func fire_gun():
 
     
 func pickup_gun(_gun: Gun) -> void:
-    sprite_2d.frame = 1
+    
     can_fire = true
 
 # ------- TODO refactor

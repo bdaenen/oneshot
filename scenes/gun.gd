@@ -13,7 +13,6 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
     pass
 
-
 func _on_body_entered(body: CollisionObject2D) -> void:
-    if body is Player and linear_velocity.length() <= 30:
+    if body is Player and linear_velocity.length() <= 35:
         pickup.emit(body as Player, self)

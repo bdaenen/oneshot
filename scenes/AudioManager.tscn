@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dtp1rmc1ijpen"]
+[gd_scene format=3 uid="uid://byf2u7ljjfhtx"]
 
 [ext_resource type="Script" uid="uid://3nj7pc7jy1b3" path="res://scenes/audio_manager.gd" id="1_hux41"]
 [ext_resource type="AudioStream" uid="uid://b1jgtsi7ij1b" path="res://assets/audio/gunshot.wav" id="2_v6v0x"]

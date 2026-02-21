@@ -3,11 +3,11 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-    GameEvents.gun_fired.connect(func(_player, shot_dir, impact_pos, collider): play_gun_fired_sound(_player.global_position, impact_pos, collider))
+    GameEvents.gun_fired.connect(func(_player, _shot_dir, impact_pos, collider): play_gun_fired_sound(_player.global_position, impact_pos, collider))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
     pass
     
 func _play_sound_with_random_pitch(sound: AudioStreamPlayer, distance: float):

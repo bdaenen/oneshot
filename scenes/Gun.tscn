@@ -14,7 +14,7 @@ size = Vector2(24, 14)
 
 [node name="Gun" type="RigidBody2D" unique_id=512415440]
 collision_layer = 8
-collision_mask = 6
+collision_mask = 7
 physics_material_override = SubResource("PhysicsMaterial_h5px7")
 max_contacts_reported = 2
 linear_damp = 2.0

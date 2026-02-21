@@ -3,16 +3,345 @@
 [ext_resource type="Texture2D" uid="uid://d3tf7l2t0ucc6" path="res://assets/survivor character v4.2 spritesheet.png" id="1_p0vlq"]
 [ext_resource type="Script" uid="uid://cclafo2dfav8u" path="res://scenes/player.gd" id="1_v6fml"]
 [ext_resource type="PackedScene" uid="uid://di8l0kh6sgaok" path="res://scenes/BulletImpact.tscn" id="2_3li8b"]
+[ext_resource type="Texture2D" uid="uid://hr0hres7hopm" path="res://assets/player/shade.png" id="3_bruh7"]
+[ext_resource type="Texture2D" uid="uid://c8rvjpdndp2er" path="res://assets/player/foot.png" id="4_cw2d6"]
+[ext_resource type="Script" uid="uid://b82bmtahkt3h2" path="res://scenes/sprite_manager.gd" id="4_khinc"]
+[ext_resource type="Texture2D" uid="uid://cetxuotrg405k" path="res://assets/player/body.png" id="5_khinc"]
+[ext_resource type="Texture2D" uid="uid://bdv8dyav6u60j" path="res://assets/player/head.png" id="6_bruh7"]
+[ext_resource type="Texture2D" uid="uid://dwjqagaqxt7ha" path="res://assets/player/hand.png" id="7_6eyey"]
+[ext_resource type="Texture2D" uid="uid://bk2cdryyop4mv" path="res://assets/gun.png" id="10_6eyey"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_v6fml"]
 radius = 18.0
 
+[sub_resource type="Animation" id="Animation_khinc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteManager/Feet/FootRight:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-4, 10)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpriteManager/Feet/FootLeft:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 10)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpriteManager/Body:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SpriteManager/Head:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2, -10)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SpriteManager/Feet:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-3.5, 0.5)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SpriteManager/Body:flip_h")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SpriteManager/Head:flip_h")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_6eyey"]
+resource_name = "idle"
+length = 0.13333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteManager/Feet/FootRight:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-5, 9.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpriteManager/Feet/FootLeft:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 9.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpriteManager/Feet:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.5, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bruh7"]
+resource_name = "walk-left"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteManager/Feet/FootRight:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45000002, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-5, 8), Vector2(-5.5, 10.5), Vector2(-2.5, 10.5), Vector2(-1.5, 8.5), Vector2(-5, 8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpriteManager/Feet/FootLeft:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45000002, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-1, 11), Vector2(-2, 7), Vector2(-6.5, 8), Vector2(-6, 11), Vector2(-1, 11)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpriteManager/Body:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1, 1), Vector2(-3, 2)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SpriteManager/Head:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-2, -10), Vector2(-5, -8)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SpriteManager/Feet:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.5, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SpriteManager/Body:flip_h")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SpriteManager/Head:flip_h")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_d3wef"]
+resource_name = "walk-right"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteManager/Feet/FootRight:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45000002, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(5, 8), Vector2(5.5, 10.5), Vector2(2.5, 10.5), Vector2(1.5, 8.5), Vector2(5, 8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpriteManager/Feet/FootLeft:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45000002, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 11), Vector2(2, 7), Vector2(6.5, 8), Vector2(6, 11), Vector2(1, 11)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpriteManager/Body:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1, 1), Vector2(1, 2)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SpriteManager/Head:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -10), Vector2(3, -8)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SpriteManager/Feet:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-3.5, 0.5)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SpriteManager/Body:flip_h")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SpriteManager/Head:flip_h")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6eyey"]
+_data = {
+&"RESET": SubResource("Animation_khinc"),
+&"idle": SubResource("Animation_6eyey"),
+&"walk-left": SubResource("Animation_bruh7"),
+&"walk-right": SubResource("Animation_d3wef")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=568023689]
 collision_mask = 7
+motion_mode = 1
 script = ExtResource("1_v6fml")
 bullet_impact_scene = ExtResource("2_3li8b")
 
+[node name="ShadeSprite2D" type="Sprite2D" parent="." unique_id=559783065]
+modulate = Color(1, 1, 1, 0.4627451)
+position = Vector2(-1.9999998, 2)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("3_bruh7")
+offset = Vector2(0, 8)
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=57080123]
+visible = false
 position = Vector2(-3, -8)
 texture = ExtResource("1_p0vlq")
 hframes = 5
@@ -31,7 +360,51 @@ process_callback = 0
 wait_time = 3.0
 one_shot = true
 
-[node name="GunOrigin" type="Node2D" parent="." unique_id=1433647941]
-position = Vector2(13, -7)
+[node name="SpriteManager" type="Node2D" parent="." unique_id=210201069]
+scale = Vector2(2, 2)
+script = ExtResource("4_khinc")
+
+[node name="Body" type="Sprite2D" parent="SpriteManager" unique_id=1618466410]
+position = Vector2(-1, 1)
+texture = ExtResource("5_khinc")
+flip_h = true
+
+[node name="Head" type="Sprite2D" parent="SpriteManager" unique_id=312488216]
+position = Vector2(-2, -10)
+texture = ExtResource("6_bruh7")
+flip_h = true
+
+[node name="Feet" type="Node2D" parent="SpriteManager" unique_id=1244447135]
+position = Vector2(-3.5, 0.5)
+
+[node name="FootRight" type="Sprite2D" parent="SpriteManager/Feet" unique_id=1668448870]
+position = Vector2(-4, 10)
+texture = ExtResource("4_cw2d6")
+
+[node name="FootLeft" type="Sprite2D" parent="SpriteManager/Feet" unique_id=703158138]
+position = Vector2(1, 10)
+texture = ExtResource("4_cw2d6")
+
+[node name="Hand" type="Sprite2D" parent="." unique_id=886026693]
+position = Vector2(-1.3825989, 0.24998856)
+rotation = 3.132866
+scale = Vector2(2, 2)
+texture = ExtResource("7_6eyey")
+centered = false
+offset = Vector2(-15.307636, -2.1189568)
+
+[node name="GunOrigin" type="Node2D" parent="Hand" unique_id=1433647941]
+position = Vector2(-12.808701, -0.6249943)
+scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="Hand" unique_id=568232968]
+show_behind_parent = true
+position = Vector2(-15.799938, -2.1336827)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("10_6eyey")
+flip_h = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1492767378]
+libraries/ = SubResource("AnimationLibrary_6eyey")
 
 [connection signal="timeout" from="DodgeTimer" to="." method="_on_dodge_timer_timeout"]
