@@ -13,6 +13,8 @@ class_name Player
 @onready var hand: Sprite2D = $Hand
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
+@onready var spawn_shader_material := sprite_2d.material as ShaderMaterial
+
 
 # --- Normal movement ---
 var move_speed := 260.0
@@ -78,10 +80,11 @@ func handle_input_event(event: InputEvent) -> void:
         elif jm.axis == JOY_AXIS_TRIGGER_LEFT and jm.axis_value >= TRIGGER_DEADZONE and can_dodge:
             dodge_queued = true
 
-    #if event is InputEventJoypadButton:
-        #var jb := event as InputEventJoypadButton
-        #if jb.button_index == JOY_BUTTON_A and jb.pressed:
-            #jump_queued = true
+    if event is InputEventJoypadButton:
+        var jb := event as InputEventJoypadButton
+        if jb.button_index == JOY_BUTTON_A and jb.pressed:
+            jump_queued = true
+            _play_spawn_animation()
 
 func _physics_process(delta: float) -> void:
     if dodging:
@@ -100,7 +103,7 @@ func _process_movement(delta):
         velocity = velocity.move_toward(desired, move_accel * delta)
     else:
         velocity = velocity.move_toward(Vector2.ZERO, move_friction * delta)
-    
+
     if (move):
         animation_player.speed_scale = velocity.length() / move_speed
         print(animation_player.speed_scale)
@@ -197,7 +200,6 @@ func fire_gun():
 
     
 func pickup_gun(_gun: Gun) -> void:
-    
     can_fire = true
 
 # ------- TODO refactor
@@ -221,3 +223,11 @@ func _on_dodge_timer_timeout() -> void:
 func _ease_out_cubic(t: float) -> float:
     var u := 1.0 - t
     return 1.0 - (u * u * u)
+
+func _play_spawn_animation():
+    if !spawn_shader_material == null:
+        spawn_shader_material.set_shader_parameter("t", 0.0)
+        create_tween().tween_property(spawn_shader_material, "shader_parameter/t", 1.0, 0.35)
+
+func _ready() -> void:
+    _play_spawn_animation()
