@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bxlg7kwf032ni"]
+
+[ext_resource type="Script" uid="uid://cggyg2gq36wnq" path="res://scenes/gui/score_board.gd" id="1_vuqha"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bkghx"]
+font_size = 48
+
+[node name="ScoreBoard" type="Control" unique_id=1440069078]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vuqha")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1667879531]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 75
+theme_override_constants/margin_top = 75
+theme_override_constants/margin_right = 75
+theme_override_constants/margin_bottom = 75
+
+[node name="Panel" type="Panel" parent="MarginContainer" unique_id=907852466]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel" unique_id=768061369]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer" unique_id=649374709]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/VBoxContainer/HBoxContainer" unique_id=233086243]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Score"
+label_settings = SubResource("LabelSettings_bkghx")
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer" unique_id=918522027]
+layout_mode = 2
+columns = 2

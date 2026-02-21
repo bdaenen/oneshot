@@ -201,6 +201,7 @@ gun_scene = ExtResource("2_xdvfk")
 [node name="AudioManager" parent="." unique_id=1884667075 instance=ExtResource("10_41jku")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=570856679]
+visible = false
 
 [node name="ScoreBoard" parent="CanvasLayer" unique_id=22598879 instance=ExtResource("13_8vbsj")]
 size_flags_horizontal = 3
