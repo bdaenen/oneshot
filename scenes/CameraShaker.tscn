@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bvxyxnunu211y"]
+
+[ext_resource type="Script" uid="uid://dalw5s0x4locp" path="res://scenes/camera_shaker.gd" id="1_dosut"]
+
+[node name="CameraShaker" type="Camera2D" unique_id=1539169719]
+anchor_mode = 0
+script = ExtResource("1_dosut")

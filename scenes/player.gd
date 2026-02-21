@@ -166,14 +166,15 @@ func fire_gun():
         if hit.has("position"):
             var hit_pos: Vector2 = hit["position"]
             var collider = hit["collider"]
-
-            # TODO handle collider
+            if collider is Player:
+                GameEvents.player_hit.emit(self, collider as Player, hit_pos)
 
             # TODO make player get the right bullet impact depending on equipped gun
             # Create bullet impact if collider is wall
             var bullet_impact = bullet_impact_scene.instantiate()
             get_tree().current_scene.add_child(bullet_impact)
             bullet_impact.position = hit_pos
+            GameEvents.gun_fired.emit(self, aim_dir, hit_pos, 1.0)
         shot_cooldown.start()
 
     

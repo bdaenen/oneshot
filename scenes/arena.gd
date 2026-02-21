@@ -6,6 +6,7 @@ extends Node2D
 var gun_instance: Gun = null
 
 func _ready():
+    $PostFX.visible = true
     spawn_gun()
 
 func spawn_gun():

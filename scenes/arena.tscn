@@ -6,7 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://cc8oxmqocw151" path="res://scenes/Gun.tscn" id="2_xdvfk"]
 [ext_resource type="PackedScene" uid="uid://dhimm4iafmxhj" path="res://scenes/PlayerManager.tscn" id="3_olpmc"]
 [ext_resource type="Material" uid="uid://0o01yyrqugre" path="res://shaders/gunflash.tres" id="6_4ag8t"]
-[ext_resource type="PackedScene" path="res://scenes/GunSpawnArea.tscn" id="6_dpxgc"]
+[ext_resource type="PackedScene" uid="uid://dxtxcbeof5y0w" path="res://scenes/GunSpawnArea.tscn" id="6_dpxgc"]
+[ext_resource type="PackedScene" uid="uid://bvxyxnunu211y" path="res://scenes/CameraShaker.tscn" id="8_oexds"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oexds"]
 
@@ -113,5 +114,4 @@ grow_vertical = 2
 [node name="Player" parent="." unique_id=568023689 instance=ExtResource("2_wl4x5")]
 position = Vector2(935, 216)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=193573701]
-anchor_mode = 0
+[node name="CameraShaker" parent="." unique_id=1539169719 instance=ExtResource("8_oexds")]
