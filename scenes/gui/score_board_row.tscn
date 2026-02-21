@@ -14,6 +14,7 @@ size_flags_vertical = 3
 script = ExtResource("1_5qg3b")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=831501928]
+use_parent_material = true
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -21,11 +22,13 @@ offset_bottom = 23.0
 grow_horizontal = 2
 
 [node name="NameLabel" type="Label" parent="HBoxContainer" unique_id=1347206664]
+use_parent_material = true
 layout_mode = 2
 size_flags_horizontal = 2
 text = "Player X"
 
 [node name="ScoreLabel" type="Label" parent="HBoxContainer" unique_id=776103915]
+use_parent_material = true
 layout_mode = 2
 size_flags_horizontal = 8
 text = "0"

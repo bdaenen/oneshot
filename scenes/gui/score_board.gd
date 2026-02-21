@@ -4,6 +4,7 @@ extends Control
 @export var score_row_scene: PackedScene
 
 var rows: Array[ScoreBoardRow] = []
+var device_id_material_map: Dictionary[int, ShaderMaterial] = {}
 
 func _ready():
     GameEvents.score_changed.connect(_on_score_changed)
@@ -20,17 +21,18 @@ func _on_score_changed(score: Dictionary[int, int]):
         var device_id = player_names[i]
         row.name_label.text = 'player%s' % device_id
         row.score_label.text = str(score.get(device_id))
+        row.material = device_id_material_map.get(device_id)
         
-func _on_player_join(device_id: int, _player: Player):
-    print('player joined, updating scoreboard')
+func _on_player_join(device_id: int, player: Player):
     var new_row: ScoreBoardRow = score_row_scene.instantiate()
     vbox_container.add_child(new_row)
     new_row.name_label.text = 'Player %d' % device_id
     new_row.score_label.text = '0'
     new_row.size_flags_horizontal = Control.SIZE_FILL | Control.SIZE_EXPAND
-
+    device_id_material_map[device_id] = player.get_player_material()
+    new_row.material = player.get_player_material()
     rows.append(new_row)
 
 func _on_player_leave(device_id: int, _player: Player):
     print('player left, updating scoreboard')
-    # TODO: do we need to even do this?
+    # TODO: do we even need to do this?

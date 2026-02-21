@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://cu3eogxqwchsy"]
 
-[ext_resource type="Shader" uid="uid://dbay55vb75hg" path="res://shaders/hue.gdshader" id="1_6bxl4"]
+[ext_resource type="Shader" path="res://shaders/hue.gdshader" id="1_6bxl4"]
 
 [resource]
 shader = ExtResource("1_6bxl4")

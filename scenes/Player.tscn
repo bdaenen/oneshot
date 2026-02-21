@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://di8l0kh6sgaok" path="res://scenes/BulletImpact.tscn" id="2_3li8b"]
 [ext_resource type="Texture2D" uid="uid://hr0hres7hopm" path="res://assets/player/shade.png" id="3_bruh7"]
 [ext_resource type="Texture2D" uid="uid://c8rvjpdndp2er" path="res://assets/player/foot.png" id="4_cw2d6"]
-[ext_resource type="Script" path="res://scenes/sprite_manager.gd" id="4_khinc"]
+[ext_resource type="Script" uid="uid://b82bmtahkt3h2" path="res://scenes/sprite_manager.gd" id="4_khinc"]
 [ext_resource type="Texture2D" uid="uid://cetxuotrg405k" path="res://assets/player/body.png" id="5_khinc"]
 [ext_resource type="Texture2D" uid="uid://bdv8dyav6u60j" path="res://assets/player/head.png" id="6_bruh7"]
 [ext_resource type="Material" uid="uid://cu3eogxqwchsy" path="res://shaders/hue.tres" id="6_d3wef"]
