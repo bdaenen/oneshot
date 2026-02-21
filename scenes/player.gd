@@ -108,7 +108,7 @@ func _process_dodge(delta) -> void:
     if t >= 1.0:
         dodging = false
         return
-        
+
     var k := _ease_out_cubic(t)
     var speed : float = lerp(dodge_peak_speed, dodge_end_speed, 1.0 - k)
 
@@ -175,7 +175,7 @@ func fire_gun():
             var bullet_impact = bullet_impact_scene.instantiate()
             get_tree().current_scene.add_child(bullet_impact)
             bullet_impact.position = hit_pos
-            GameEvents.gun_fired.emit(self, aim_dir, hit_pos)
+            GameEvents.gun_fired.emit(self, aim_dir, hit_pos, collider)
             can_fire = false
         shot_cooldown.start()
         # TODO: After firing the gun, the recoil is so strong that the gun goes flying, ricocheting off the walls.

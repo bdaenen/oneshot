@@ -26,7 +26,7 @@ func _on_gun_pickup(player: Player, gun: Gun):
     player.pickup_gun(gun)
     gun.queue_free()
     
-func _on_gun_fire(player: Player, _shot_dir: Vector2, _impact_pos: Vector2):
+func _on_gun_fire(player: Player, shot_dir: Vector2, _impact_pos: Vector2, collider):
     var random_dir: Vector2 = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0))
     var player_pos: Vector2 = player.global_position
     var offset = player.collision_shape_2d.shape.radius + 60

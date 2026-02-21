@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dxtxcbeof5y0w" path="res://scenes/GunSpawnArea.tscn" id="6_dpxgc"]
 [ext_resource type="PackedScene" uid="uid://bvxyxnunu211y" path="res://scenes/CameraShaker.tscn" id="8_oexds"]
 [ext_resource type="Script" uid="uid://c03vbgnfguu4t" path="res://scenes/gun_manager.gd" id="9_naajo"]
+[ext_resource type="PackedScene" uid="uid://dtp1rmc1ijpen" path="res://scenes/AudioManager.tscn" id="10_41jku"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oexds"]
 
@@ -124,3 +125,5 @@ position = Vector2(935, 216)
 [node name="GunManager" type="Node2D" parent="." unique_id=460775649]
 script = ExtResource("9_naajo")
 gun_scene = ExtResource("2_xdvfk")
+
+[node name="AudioManager" parent="." unique_id=1884667075 instance=ExtResource("10_41jku")]
