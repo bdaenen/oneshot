@@ -32,5 +32,4 @@ func _on_gun_fire(player: Player, _shot_dir: Vector2, _impact_pos: Vector2, _col
     var offset = player.collision_shape_2d.shape.radius + 60
     var spawn_position = player_pos + (random_dir * offset)
     var launch_force = randf_range(gun_launch_force_min, gun_launch_force_max) * random_dir
-    print(launch_force)
     spawn_gun(spawn_position, launch_force, gun_launch_angular_force)
