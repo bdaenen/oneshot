@@ -192,6 +192,7 @@ grow_vertical = 2
 
 [node name="Player" parent="." unique_id=568023689 instance=ExtResource("2_wl4x5")]
 position = Vector2(814, 196)
+player_slot = 0
 
 [node name="CameraShaker" parent="." unique_id=1539169719 instance=ExtResource("8_oexds")]
 

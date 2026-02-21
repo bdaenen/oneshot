@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://dhimm4iafmxhj"]
 
 [ext_resource type="Script" uid="uid://nb8hs58q5jhj" path="res://scenes/player_manager.gd" id="1_kxetu"]
+[ext_resource type="PackedScene" uid="uid://bgmwrus3pc64w" path="res://scenes/PlayerJoinMessage.tscn" id="2_6008l"]
 
 [node name="PlayerManager" type="Node2D" unique_id=1698202323]
 script = ExtResource("1_kxetu")
+
+[node name="PlayerJoinMessage" parent="." unique_id=1478487870 instance=ExtResource("2_6008l")]

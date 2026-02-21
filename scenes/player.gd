@@ -13,6 +13,7 @@ class_name Player
 @onready var hand: Sprite2D = $Hand
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var gun_sprite_2d: Sprite2D = $Hand/Sprite2D
+@onready var body_sprite_2d: Sprite2D = $SpriteManager/Body
 
 @onready var spawn_shader_material := sprite_2d.material as ShaderMaterial
 
@@ -245,4 +246,9 @@ func _play_spawn_animation():
         create_tween().tween_property(spawn_shader_material, "shader_parameter/t", 1.0, 0.35)
 
 func _ready() -> void:
+    # Set the color of the body according to the player index
+    var player_hue: float = (player_slot / 2.0) - 1.0
+    print("Setting player " + str(player_slot) + " hue to " + str(player_hue))
+    body_sprite_2d.material = body_sprite_2d.material.duplicate()  # Make every material unique
+    body_sprite_2d.material.set_shader_parameter("hue_shift", player_hue)
     _play_spawn_animation()
