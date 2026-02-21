@@ -37,7 +37,7 @@ var dodge_dir := Vector2.ZERO
 
 # --- Aiming ---
 var aim_raw := Vector2.ZERO
-var aim_dir := Vector2.UP
+var aim_dir := Vector2.RIGHT
 var turn_speed := 12.0 # radian/sec
 # Snapback protection
 var reverse_block_angle := deg_to_rad(140.0)

@@ -1,9 +1,18 @@
 [gd_scene format=3 uid="uid://bxlg7kwf032ni"]
 
 [ext_resource type="Script" uid="uid://cggyg2gq36wnq" path="res://scenes/gui/score_board.gd" id="1_vuqha"]
+[ext_resource type="PackedScene" uid="uid://dc40trh0fl0ly" path="res://scenes/gui/score_board_row.tscn" id="2_6tt0m"]
+[ext_resource type="Shader" uid="uid://52h8exlgh2pc" path="res://scenes/gui/score_board.gdshader" id="2_pivj0"]
+[ext_resource type="FontFile" uid="uid://cib61gypod66" path="res://assets/fonts/04B_03__.TTF" id="3_6tt0m"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xqybt"]
+shader = ExtResource("2_pivj0")
 
 [sub_resource type="LabelSettings" id="LabelSettings_bkghx"]
+font = ExtResource("3_6tt0m")
 font_size = 48
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
 
 [node name="ScoreBoard" type="Control" unique_id=1440069078]
 layout_mode = 3
@@ -13,6 +22,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vuqha")
+score_row_scene = ExtResource("2_6tt0m")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1667879531]
 layout_mode = 1
@@ -42,12 +52,19 @@ layout_mode = 2
 alignment = 1
 
 [node name="Label" type="Label" parent="MarginContainer/Panel/VBoxContainer/HBoxContainer" unique_id=233086243]
+material = SubResource("ShaderMaterial_xqybt")
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Score"
 label_settings = SubResource("LabelSettings_bkghx")
 horizontal_alignment = 1
 
-[node name="GridContainer" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer" unique_id=918522027]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer" unique_id=1700724722]
 layout_mode = 2
-columns = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/VBoxContainer/MarginContainer" unique_id=539472281]
+layout_mode = 2

@@ -26,7 +26,7 @@ func _process(_delta: float) -> void:
         bad_collision_respawn_timer.stop()
 
 func _on_body_entered(body: CollisionObject2D) -> void:
-    if body is Player and linear_velocity.length() <= 35:
+    if body is Player and linear_velocity.length() <= 50:
         pickup.emit(body as Player, self)
 
 func _on_rigid_body_entered(_body: Node) -> void:

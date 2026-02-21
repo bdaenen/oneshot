@@ -31,7 +31,9 @@ func _input(event: InputEvent) -> void:
         var jb := event as InputEventJoypadButton
         if jb.pressed:
             if not device_to_player.has(jb.device):
-                _try_join(jb.device)
+                var joined_successfully: bool = _try_join(jb.device)
+                if (joined_successfully):
+                    GameEvents.player_connect.emit(jb.device, device_to_player.get(jb.device))
                 # swallow so UI doesn't also react
                 get_viewport().set_input_as_handled()
                 return
@@ -51,13 +53,13 @@ func _event_device(event: InputEvent) -> Variant:
         return (event as InputEventJoypadMotion).device
     return null
 
-func _try_join(device: int) -> void:
+func _try_join(device: int) -> bool:
     if device_to_player.size() >= max_players:
-        return
+        return false
 
     var slot := _next_free_slot()
     if slot == -1:
-        return
+        return false
 
     var p = player_scene.instantiate()
     # Give the player its device id (and maybe a color/slot index)
@@ -69,6 +71,7 @@ func _try_join(device: int) -> void:
 
     device_to_player[device] = p
     device_to_slot[device] = slot
+    return true
 
 func _next_free_slot() -> int:
     var used := {}
