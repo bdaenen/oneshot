@@ -29,7 +29,7 @@ var dodge_dir := Vector2.ZERO
 
 # --- Aiming ---
 var aim_raw := Vector2.ZERO
-var aim_dir := Vector2.ZERO
+var aim_dir := Vector2.UP
 var turn_speed := 12.0 # radian/sec
 # Snapback protection
 var reverse_block_angle := deg_to_rad(140.0)
@@ -38,12 +38,12 @@ var reverse_min_strength := 0.75
 # --- Fire ---
 var can_fire := false;
 
-var jump_queued := false
+#var jump_queued := false
 
 # Deadzones
 const DEADZONE := 0.2
 const AIM_DEADZONE := 0.2
-const TRIGGER_DEADZONE := 0.15
+const TRIGGER_DEADZONE := 0.1
 
 func handle_input_event(event: InputEvent) -> void:
     # Make sure we only handle events meant for us
@@ -61,6 +61,7 @@ func handle_input_event(event: InputEvent) -> void:
             move.x = _apply_deadzone(jm.axis_value, DEADZONE)
         if jm.axis == JOY_AXIS_LEFT_Y:
             move.y = _apply_deadzone(jm.axis_value, DEADZONE)
+        # Aim deadzone is applied on the combined raw axis data
         if jm.axis == JOY_AXIS_RIGHT_X:
             aim_raw.x = jm.axis_value
         elif jm.axis == JOY_AXIS_RIGHT_Y:
@@ -68,15 +69,15 @@ func handle_input_event(event: InputEvent) -> void:
 
         # Triggers
         if jm.axis == JOY_AXIS_TRIGGER_RIGHT:
-            if jm.axis_value > 0:
+            if jm.axis_value > TRIGGER_DEADZONE:
                 fire_gun()
         elif jm.axis == JOY_AXIS_TRIGGER_LEFT and jm.axis_value >= TRIGGER_DEADZONE and can_dodge:
             dodge_queued = true
 
-    if event is InputEventJoypadButton:
-        var jb := event as InputEventJoypadButton
-        if jb.button_index == JOY_BUTTON_A and jb.pressed:
-            jump_queued = true
+    #if event is InputEventJoypadButton:
+        #var jb := event as InputEventJoypadButton
+        #if jb.button_index == JOY_BUTTON_A and jb.pressed:
+            #jump_queued = true
 
 func _physics_process(delta: float) -> void:
     if dodging:
@@ -105,14 +106,10 @@ func _process_dodge(delta) -> void:
     var t := dodge_t / dodge_duration
 
     if t >= 1.0:
-        print('dodge done')
         dodging = false
         return
-
-    print('dodging')
-    # Ease-out speed curve: fast at start, smoothly decays.
-    # You can swap this for a Curve resource if you want more control.
-    var k := _ease_out_cubic(t) # 1 -> 0 progression handled below
+        
+    var k := _ease_out_cubic(t)
     var speed : float = lerp(dodge_peak_speed, dodge_end_speed, 1.0 - k)
 
     velocity = dodge_dir * speed
@@ -147,6 +144,7 @@ func _process_rotation(delta):
         var angle_diff = abs(wrapf(candidate.angle() - aim_dir.angle(), -PI, PI))
 
         # If it looks like an almost-opposite direction but not strongly pushed, ignore it.
+        # This prevents snapback issues.
         if angle_diff > reverse_block_angle and strength < reverse_min_strength:
             pass
         else:
@@ -178,6 +176,7 @@ func fire_gun():
             get_tree().current_scene.add_child(bullet_impact)
             bullet_impact.position = hit_pos
             GameEvents.gun_fired.emit(self, aim_dir, hit_pos)
+            can_fire = false
         shot_cooldown.start()
         # TODO: After firing the gun, the recoil is so strong that the gun goes flying, ricocheting off the walls.
         # TODO: Make the gun only available for X seconds. After that, the gun autofires (nerve-induced).

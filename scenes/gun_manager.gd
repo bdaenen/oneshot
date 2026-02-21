@@ -2,7 +2,8 @@ class_name GunManager
 extends Node2D
 
 @export var gun_scene: PackedScene
-var gun_launch_force: Vector2 = Vector2(400, 400)
+var gun_launch_force_min: float = 500.0
+var gun_launch_force_max: float = 1000.0
 var gun_launch_angular_force: float = 20.0
 
 func _ready() -> void:
@@ -25,9 +26,11 @@ func _on_gun_pickup(player: Player, gun: Gun):
     player.pickup_gun(gun)
     gun.queue_free()
     
-func _on_gun_fire(player: Player, shot_dir: Vector2, _impact_pos: Vector2):
+func _on_gun_fire(player: Player, _shot_dir: Vector2, _impact_pos: Vector2):
+    var random_dir: Vector2 = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0))
     var player_pos: Vector2 = player.global_position
-    var offset = player.collision_shape_2d.shape.radius + 20.0
-    var spawn_position = player_pos + (shot_dir * offset * -1)
-    var launch_force = gun_launch_force * shot_dir * -1
+    var offset = player.collision_shape_2d.shape.radius + 60
+    var spawn_position = player_pos + (random_dir * offset)
+    var launch_force = randf_range(gun_launch_force_min, gun_launch_force_max) * random_dir
+    print(launch_force)
     spawn_gun(spawn_position, launch_force, gun_launch_angular_force)
