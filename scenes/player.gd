@@ -165,8 +165,8 @@ func fire_gun():
         query.exclude = [get_rid()]
         var hit := space.intersect_ray(query)
         if hit.has("position"):
-            var hit_pos: Vector2 = hit["position"]
-            var collider = hit["collider"]
+            var hit_pos: Vector2 = hit.position
+            var collider = hit.collider
             if collider is Player:
                 GameEvents.player_hit.emit(self, collider as Player, hit_pos)
 
@@ -177,6 +177,8 @@ func fire_gun():
             bullet_impact.position = hit_pos
             GameEvents.gun_fired.emit(self, aim_dir, hit_pos, 1.0)
         shot_cooldown.start()
+        # TODO: After firing the gun, the recoil is so strong that the gun goes flying, ricocheting off the walls.
+        # TODO: Make the gun only available for X seconds. After that, the gun decays.
 
     
 func pickup_gun(_gun: Gun) -> void:
