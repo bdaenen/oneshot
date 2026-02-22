@@ -45,6 +45,8 @@ func stop(duration: float, time_scale := 0.05) -> void:
     _timer = max(_timer, duration)
 
 func _process(delta: float) -> void:
+    if not Engine.is_editor_hint() and Input.is_action_just_pressed("escape"):
+        get_tree().quit()
     if _timer <= 0.0:
         return
     _timer -= delta / max(Engine.time_scale, 0.001) # so it counts down in real time-ish
