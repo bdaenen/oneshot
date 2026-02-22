@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" uid="uid://dgkkjhyh5cgcv" path="res://assets/progress_bar/progress_bar_empty.png" id="14_0rnld"]
 [ext_resource type="Texture2D" uid="uid://cqj7kr84kss4f" path="res://assets/progress_bar/progress_bar.png" id="15_srp4u"]
 [ext_resource type="Script" uid="uid://cibsww1cgsd8x" path="res://scenes/dodge_progress_bar.gd" id="16_srp4u"]
+[ext_resource type="AudioStream" uid="uid://c65x3dkbbdwqt" path="res://assets/audio/footstep1.wav" id="17_61ith"]
+[ext_resource type="AudioStream" uid="uid://bknkpmaipsmsx" path="res://assets/audio/footstep2.wav" id="18_ebwui"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_0rnld"]
 animations = [{
@@ -543,6 +545,25 @@ tracks/6/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/7/type = "audio"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("AnimationPlayer/Footstep")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("17_61ith")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("18_ebwui")
+}],
+"times": PackedFloat32Array(0.15, 0.45)
+}
+tracks/7/use_blend = true
 
 [sub_resource type="Animation" id="Animation_d3wef"]
 resource_name = "walk-right"
@@ -632,6 +653,25 @@ tracks/6/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/7/type = "audio"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("AnimationPlayer/Footstep")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("17_61ith")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("18_ebwui")
+}],
+"times": PackedFloat32Array(0.15, 0.45)
+}
+tracks/7/use_blend = true
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_6eyey"]
 _data = {
@@ -752,5 +792,7 @@ flip_v = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1492767378]
 libraries/ = SubResource("AnimationLibrary_6eyey")
+
+[node name="Footstep" type="AudioStreamPlayer" parent="AnimationPlayer" unique_id=290764064]
 
 [connection signal="timeout" from="DodgeTimer" to="." method="_on_dodge_timer_timeout"]
