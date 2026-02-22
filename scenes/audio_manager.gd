@@ -3,6 +3,7 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
     GameEvents.gun_fired.connect(func(_player, _shot_dir, impact_pos, collider): play_gun_fired_sound(_player.global_position, impact_pos, collider))
+    GameEvents.gun_picked_up.connect(func(_player): play_gun_picked_up_sound(_player))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -10,7 +11,7 @@ func _process(_delta: float) -> void:
     pass
     
 func _play_sound_with_random_pitch(sound: AudioStreamPlayer, distance: float):
-    sound.pitch_scale = randf_range(0.8, 2.0)
+    sound.pitch_scale = randf_range(0.8, 1.2)
     sound.volume_db = -distance / 128
     sound.play(0.0)
 
@@ -36,4 +37,8 @@ func play_bullet_impact_sound(player_pos: Vector2, impact_pos: Vector2, collider
         impact_sound = $WallImpact
         
     _play_sound_with_random_pitch(impact_sound, impact_distance)
+    
+func play_gun_picked_up_sound(player):
+    $GunPickup.play(0.0)
+
         

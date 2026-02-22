@@ -25,6 +25,7 @@ func spawn_gun(spawn_position: Vector2, velocity: Vector2 = Vector2.ZERO, rotati
     gun_instance.angular_velocity = rotation_force
 
 func _on_gun_pickup(player: Player, gun: Gun):
+    GameEvents.gun_picked_up.emit(player)
     player.pickup_gun(gun)
     gun.queue_free()
     
