@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://cl1jp0fe700l3"]
+
+[ext_resource type="Texture2D" uid="uid://cf1schk3hyelo" path="res://assets/spectator/spec_body.png" id="1_o4p0h"]
+[ext_resource type="Script" uid="uid://ep2vh4v732ih" path="res://scenes/spectator.gd" id="1_wkmyy"]
+[ext_resource type="Texture2D" uid="uid://du6t3met6hx04" path="res://assets/spectator/spec_head_backup.png" id="2_wkmyy"]
+[ext_resource type="Texture2D" uid="uid://brgnjay642eb" path="res://assets/spectator/spec_head.png" id="3_u72yq"]
+[ext_resource type="Texture2D" uid="uid://ddsn1f7wmuyhh" path="res://assets/spectator/spec_hand.png" id="4_qwsdy"]
+
+[sub_resource type="Animation" id="Animation_nure3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-5, 22)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 23)]
+}
+
+[sub_resource type="Animation" id="Animation_ybhgs"]
+resource_name = "side"
+length = 1.8666667
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8666667, 1.0666667, 1.8333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-5, 22), Vector2(-11.005, 11.56), Vector2(-5, 22), Vector2(-11.005, 11.56), Vector2(-5, 22)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.8639379797371931, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.7, 1.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-0.92, -4.61), Vector2(0.16, -0.345), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.7, 1.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 23), Vector2(0, 16.465), Vector2(0, 22.437), Vector2(0, 23)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cgiqv"]
+_data = {
+&"RESET": SubResource("Animation_nure3"),
+&"cheer1": SubResource("Animation_ybhgs")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fg8cf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wkmyy")
+}],
+"loop": true,
+"name": &"back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_u72yq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Spectator" type="Node2D" unique_id=505785756]
+script = ExtResource("1_wkmyy")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2028754716]
+libraries/ = SubResource("AnimationLibrary_cgiqv")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=56442860]
+position = Vector2(0, 23)
+scale = Vector2(2, 2)
+texture = ExtResource("1_o4p0h")
+
+[node name="Head" type="AnimatedSprite2D" parent="." unique_id=1307994156]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_fg8cf")
+animation = &"back"
+
+[node name="Hand" type="Sprite2D" parent="." unique_id=2065817751]
+position = Vector2(-5, 22)
+scale = Vector2(2, 2)
+texture = ExtResource("4_qwsdy")
