@@ -147,6 +147,7 @@ func _start_dodge() -> void:
     can_dodge = false
     dodge_queued = false
     dodge_timer.start()
+    GameEvents.dodge_performed.emit(self)
     # Choose dodge direction priority: move -> aim -> last_move
     var dir := Vector2.ZERO
     if move.length() > 0.2:
