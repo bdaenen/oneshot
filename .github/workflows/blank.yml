@@ -144,22 +144,18 @@ jobs:
           unzip -o butler.zip -d butler
           chmod +x butler/butler
 
-      # Push Windows
+      - name: Push HTML5 to itch.io
+        run: |
+          ./butler/butler push "build/web" $ITCHIO_USERNAME/$ITCHIO_GAME:web --userversion "${GITHUB_REF_NAME}"
+
       - name: Push Windows to itch.io
         run: |
           ./butler/butler push "build/windows" $ITCHIO_USERNAME/$ITCHIO_GAME:windows --userversion "${GITHUB_REF_NAME}"
 
-      # Push Linux
       - name: Push Linux to itch.io
         run: |
           ./butler/butler push "build/linux" $ITCHIO_USERNAME/$ITCHIO_GAME:linux --userversion "${GITHUB_REF_NAME}"
 
-      # Push macOS
       - name: Push macOS to itch.io
         run: |
-          ./butler/butler push "build/macos" $ITCHIO_USERNAME/$ITCHIO_GAME:mac --userversion "${GITHUB_REF_NAME}"
-
-      # Push HTML5 (if you export it)
-      - name: Push HTML5 to itch.io
-        run: |
-          ./butler/butler push "build/web" $ITCHIO_USERNAME/$ITCHIO_GAME:web --userversion "${GITHUB_REF_NAME}"
+          ./butler/butler push "build/mac" $ITCHIO_USERNAME/$ITCHIO_GAME:mac --userversion "${GITHUB_REF_NAME}"
