@@ -7,6 +7,8 @@ env:
   GODOT_VERSION: 4.6.1
   EXPORT_NAME: oneshot
   PROJECT_PATH: .
+  ITCHIO_USERNAME: vassildador
+  ITCHIO_GAME: oneshot
 
 jobs:
   export-windows:
@@ -122,3 +124,42 @@ jobs:
         with:
           name: mac
           path: build/mac
+  deploy-itch:
+    name: Deploy to itch.io
+    runs-on: ubuntu-latest
+    needs: [export-linux, export-windows, export-web, export-mac]
+    if: startsWith(github.ref, 'refs/tags/') # typical: only deploy on tags/releases
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+      ITCH_TARGET: vassildador/oneshot
+    steps:
+      - name: Download all export artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: build
+
+      - name: Install butler
+        run: |
+          curl -L -o butler.zip https://broth.itch.ovh/butler/linux-amd64/LATEST/archive/default
+          unzip -o butler.zip -d butler
+          chmod +x butler/butler
+
+      # Push Windows
+      - name: Push Windows to itch.io
+        run: |
+          ./butler/butler push "build/windows" $ITCHIO_USERNAME/$ITCHIO_GAME:windows --userversion "${GITHUB_REF_NAME}"
+
+      # Push Linux
+      - name: Push Linux to itch.io
+        run: |
+          ./butler/butler push "build/linux" $ITCHIO_USERNAME/$ITCHIO_GAME:linux --userversion "${GITHUB_REF_NAME}"
+
+      # Push macOS
+      - name: Push macOS to itch.io
+        run: |
+          ./butler/butler push "build/macos" $ITCHIO_USERNAME/$ITCHIO_GAME:mac --userversion "${GITHUB_REF_NAME}"
+
+      # Push HTML5 (if you export it)
+      - name: Push HTML5 to itch.io
+        run: |
+          ./butler/butler push "build/web" $ITCHIO_USERNAME/$ITCHIO_GAME:web --userversion "${GITHUB_REF_NAME}"
