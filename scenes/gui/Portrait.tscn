@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ddggpkc7onk8q" path="res://scenes/gui/portrait.gd" id="1_5wh6e"]
 [ext_resource type="Texture2D" uid="uid://dkexq58mp4nin" path="res://assets/portrait/portrait_frame.png" id="2_kf6vt"]
+[ext_resource type="Material" uid="uid://cu3eogxqwchsy" path="res://shaders/hue.tres" id="3_bd8ad"]
 [ext_resource type="Texture2D" uid="uid://b3qxoelvjxupd" path="res://assets/portrait/portrait_fill.png" id="3_e0uvq"]
+[ext_resource type="Texture2D" uid="uid://bdv8dyav6u60j" path="res://assets/player/head.png" id="5_2ntan"]
 
 [node name="Portrait" type="Node2D" unique_id=752469870]
 script = ExtResource("1_5wh6e")
@@ -14,10 +16,15 @@ centered = false
 metadata/_edit_lock_ = true
 
 [node name="Fill" type="Sprite2D" parent="." unique_id=670299099]
+material = ExtResource("3_bd8ad")
 scale = Vector2(2, 2)
 texture = ExtResource("3_e0uvq")
 centered = false
 metadata/_edit_lock_ = true
+
+[node name="Face" type="Sprite2D" parent="." unique_id=1833168730]
+position = Vector2(19, 20)
+texture = ExtResource("5_2ntan")
 
 [node name="RespawnTimerLabel" type="Label" parent="." unique_id=1155450554]
 offset_left = 8.0
@@ -27,6 +34,7 @@ offset_bottom = 35.0
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_lock_ = true
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=223077340]
 offset_left = 14.0

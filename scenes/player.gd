@@ -19,6 +19,7 @@ class_name Player
 
 @onready var spawn_shader_material := sprite_2d.material as ShaderMaterial
 
+var player_hue: float = 0.0
 var is_alive: bool = true
 
 # --- Normal movement ---
@@ -253,7 +254,7 @@ func _play_spawn_animation():
 func _ready() -> void:
     z_index = 1
     # Set the color of the body according to the player index
-    var player_hue: float = (player_slot / 4.0) - 1.0
+    player_hue = (player_slot / 4.0) - 1.0
     print("Setting player " + str(player_slot) + " hue to " + str(player_hue))
     body_sprite_2d.material = body_sprite_2d.material.duplicate()  # Make every material unique
     body_sprite_2d.material.set_shader_parameter("hue_shift", player_hue)
