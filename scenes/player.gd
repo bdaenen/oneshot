@@ -182,7 +182,7 @@ func _process_rotation(delta):
             hand.rotation = lerp_angle(hand.rotation, aim_dir.angle() + PI, clamp(turn_speed * delta, 0.0, 1.0))
             if cos(hand.rotation) >= 0:
                 gun_sprite_2d.flip_v = false
-                gun_sprite_2d.offset.y = -17
+                gun_sprite_2d.offset.y = -12
             else:
                 gun_sprite_2d.flip_v = true
                 gun_sprite_2d.offset.y = -5
