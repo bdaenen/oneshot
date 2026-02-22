@@ -25,7 +25,7 @@ func _process(_delta) -> void:
         round_started = true;
         # TODO: add UI for ready screen
         
-func _on_player_hit(firing_player: Player, hit_player: Player, impact_point) -> void:
+func _on_player_hit(firing_player: Player, _hit_player: Player, _impact_point) -> void:
     score_tracker.increment_score(firing_player.device_id)
     if score_tracker.score.get(firing_player.device_id) >= victory_score:
         post_fx.hide()

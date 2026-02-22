@@ -1,4 +1,3 @@
-@tool
 extends Camera2D
 class_name CameraShake2D
 

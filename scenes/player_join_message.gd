@@ -7,9 +7,9 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
     pass
 
 
-func display(visible: bool) -> void:
-    $CanvasLayer/Control.visible = visible  # Propagate to Control
+func display(value: bool) -> void:
+    $CanvasLayer/Control.visible = value  # Propagate to Control

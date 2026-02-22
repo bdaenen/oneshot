@@ -9,7 +9,10 @@ class_name PlayerManager
 var device_to_player: Dictionary = {}
 # device_id -> slot index (1..max_players), optional
 var device_to_slot: Dictionary = {}
-var num_connected_controllers = 0
+
+var num_connected_controllers := 0
+
+var player_respawn_timers: Dictionary[int, Timer] = {}
 
 func _ready() -> void:
     Input.joy_connection_changed.connect(_on_joy_connection_changed)
@@ -70,17 +73,32 @@ func _try_join(device: int) -> bool:
     if slot == -1:
         return false
 
-    var p = player_scene.instantiate()
-    # Give the player its device id (and maybe a color/slot index)
-    p.device_id = device
-    p.player_slot = slot
-    p.global_position = Vector2(200, 200)
-
-    add_child(p)
-
-    device_to_player[device] = p
-    device_to_slot[device] = slot
+    _spawn_player(device, slot)
+    
     return true
+
+func _spawn_player(device_id: int, player_slot: int) -> void:
+    var p: Player = player_scene.instantiate()
+    p.device_id = device_id
+    p.player_slot = player_slot
+    p.global_position = Vector2(-99999, -99999)
+    add_child(p)
+    p.hide()
+    
+    var spawn_position: Vector2 = _find_spawn_position(p.collision_shape_2d.shape)
+    p.global_position = spawn_position
+    p.show()
+    
+    device_to_player[device_id] = p
+    device_to_slot[device_id] = player_slot
+    var timer: Timer = Timer.new()
+    timer.one_shot = true
+    timer.wait_time = 5.0
+    add_child(timer)
+    
+    timer.timeout.connect(_respawn_player.bind(device_id))
+    player_respawn_timers[device_id] = timer
+    
 
 func _next_free_slot() -> int:
     var used := {}
@@ -92,15 +110,49 @@ func _next_free_slot() -> int:
     return -1
 
 # signal player_hit(player_firing: Player, player_hit: Player, impact_pos: Vector2)
-func _on_player_hit(player_firing: Player, player_hit: Player, _impact_pos: Vector2) -> void:
+func _on_player_hit(_player_firing: Player, player_hit: Player, _impact_pos: Vector2) -> void:
     player_hit.kill()
+    player_respawn_timers.get(player_hit.device_id).start()
 
 func get_player_count() -> int:
     return device_to_player.size()
 
-func get_player_alive_count() -> int:
-    var count = 0
-    for player in device_to_player.values():
-        if player.is_alive == true:
-            count += 1
-    return count
+func _find_spawn_position(shape: Shape2D, tries: int = 20) -> Vector2:
+    var min_coord_x: float = 0.0
+    var min_coord_y: float = 0.0
+    var max_coord_x: float = ProjectSettings.get_setting("display/window/size/viewport_width")
+    var max_coord_y: float = ProjectSettings.get_setting("display/window/size/viewport_height")
+    
+    # Safe fallback
+    var validated_position := Vector2(200, 200)
+    for i in range(tries):
+        var candidate: Vector2 = Vector2(randf_range(min_coord_x, max_coord_x), randf_range(min_coord_y, max_coord_y))
+        if _is_spawn_position_available(candidate, shape):
+            validated_position = candidate
+            break
+    
+    return validated_position
+    
+
+func _is_spawn_position_available(
+    candidate: Vector2,
+    shape: Shape2D
+) -> Variant: # returns Vector2 or null
+    var space_state := get_world_2d().direct_space_state
+    var params := PhysicsShapeQueryParameters2D.new()
+    params.shape = shape
+    params.transform = Transform2D(0.0, candidate)
+    # params.collision_mask = collision_mask
+    params.collide_with_areas = false
+    params.collide_with_bodies = true
+
+    var hits := space_state.intersect_shape(params, 1)
+    if hits.is_empty():
+        return true
+
+    return false
+
+
+func _respawn_player(device: int):
+    print('respawn', device)
+    pass
