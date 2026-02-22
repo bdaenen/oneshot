@@ -1,24 +1,33 @@
 [gd_scene format=3 uid="uid://di8l0kh6sgaok"]
 
-[ext_resource type="Texture2D" uid="uid://35qxcer0pjkv" path="res://assets/spark.png" id="1_2nej4"]
-[ext_resource type="Script" path="res://scenes/bullet_impact.gd" id="2_u7736"]
+[ext_resource type="Texture2D" uid="uid://dkj7lw7l2hv7i" path="res://assets/spark/spark1.png" id="1_k35m5"]
+[ext_resource type="Texture2D" uid="uid://dt21kcamwx8yh" path="res://assets/spark/spark2.png" id="2_6fykt"]
+[ext_resource type="Script" uid="uid://pa1g1e38lng0" path="res://scenes/bullet_impact.gd" id="2_u7736"]
+[ext_resource type="Texture2D" uid="uid://1cro4upvvso7" path="res://assets/spark/spark3.png" id="3_scssu"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u7736"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_2nej4")
+"texture": ExtResource("1_k35m5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6fykt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_scssu")
 }],
-"loop": true,
+"loop": false,
 "name": &"default",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [node name="BulletImpact" type="Node2D" unique_id=232570188]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1522343228]
-position = Vector2(0, -2.000002)
-scale = Vector2(0.30722892, 0.31609195)
+scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_u7736")
-frame_progress = 0.91249084
+autoplay = "default"
+frame = 2
+frame_progress = 1.0
 script = ExtResource("2_u7736")
