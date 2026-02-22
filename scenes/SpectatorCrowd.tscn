@@ -1,0 +1,338 @@
+[gd_scene format=3 uid="uid://rkawbionrjqy"]
+
+[ext_resource type="PackedScene" uid="uid://cl1jp0fe700l3" path="res://scenes/Spectator.tscn" id="1_wbor0"]
+
+[node name="SpectatorCrowd" type="Node2D" unique_id=497980971]
+
+[node name="Spectator" parent="." unique_id=505785756 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(940, 21)
+
+[node name="Spectator56" parent="." unique_id=1707858069 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(53, 13)
+
+[node name="Spectator2" parent="." unique_id=1204198837 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(943, 41)
+
+[node name="Spectator3" parent="." unique_id=1456494703 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(942, 72)
+
+[node name="Spectator61" parent="." unique_id=2102196882 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(168, 17)
+
+[node name="Spectator4" parent="." unique_id=1076538042 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(945, 92)
+
+[node name="Spectator5" parent="." unique_id=1808734078 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(943, 131)
+
+[node name="Spectator6" parent="." unique_id=1212189050 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(946, 151)
+
+[node name="Spectator7" parent="." unique_id=1709987301 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(945, 182)
+
+[node name="Spectator8" parent="." unique_id=1311501928 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(943, 203)
+
+[node name="Spectator12" parent="." unique_id=410582794 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(942, 308)
+
+[node name="Spectator13" parent="." unique_id=1794046260 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(944, 355)
+
+[node name="Spectator14" parent="." unique_id=2124575493 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(943, 381)
+
+[node name="Spectator15" parent="." unique_id=214380267 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(943, 426)
+
+[node name="Spectator16" parent="." unique_id=1510839030 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(944, 473)
+
+[node name="Spectator40" parent="." unique_id=218199899 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(10, 19)
+scale = Vector2(-1, 1)
+
+[node name="Spectator41" parent="." unique_id=496657027 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(13, 39)
+scale = Vector2(-1, 1)
+
+[node name="Spectator42" parent="." unique_id=1493423517 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(12, 70)
+scale = Vector2(-1, 1)
+
+[node name="Spectator43" parent="." unique_id=2014369039 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(15, 90)
+scale = Vector2(-1, 1)
+
+[node name="Spectator44" parent="." unique_id=2053283849 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(13, 129)
+scale = Vector2(-1, 1)
+
+[node name="Spectator57" parent="." unique_id=392134040 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(86, 18)
+scale = Vector2(-1, 1)
+
+[node name="Spectator58" parent="." unique_id=2098496939 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(118, 16)
+scale = Vector2(-1, 1)
+
+[node name="Spectator59" parent="." unique_id=471709591 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(223, 16)
+scale = Vector2(-1, 1)
+
+[node name="Spectator60" parent="." unique_id=1257846844 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(300, 16)
+scale = Vector2(-1, 1)
+
+[node name="Spectator62" parent="." unique_id=1022712877 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(658, 10)
+
+[node name="Spectator63" parent="." unique_id=1073546183 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(773, 14)
+
+[node name="Spectator64" parent="." unique_id=166430625 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(691, 13)
+scale = Vector2(-1, 1)
+
+[node name="Spectator65" parent="." unique_id=1036997452 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(854, 15)
+scale = Vector2(-1, 1)
+
+[node name="Spectator66" parent="." unique_id=2062375356 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(828, 13)
+scale = Vector2(-1, 1)
+
+[node name="Spectator67" parent="." unique_id=98142949 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(905, 13)
+scale = Vector2(-1, 1)
+
+[node name="Spectator68" parent="." unique_id=2068218214 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(361, 12)
+
+[node name="Spectator69" parent="." unique_id=1162340560 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(476, 16)
+
+[node name="Spectator70" parent="." unique_id=354390732 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(394, 17)
+scale = Vector2(-1, 1)
+
+[node name="Spectator71" parent="." unique_id=1313264419 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(426, 15)
+scale = Vector2(-1, 1)
+
+[node name="Spectator72" parent="." unique_id=1570988314 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(531, 15)
+scale = Vector2(-1, 1)
+
+[node name="Spectator73" parent="." unique_id=1900539857 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(608, 15)
+scale = Vector2(-1, 1)
+
+[node name="Spectator74" parent="." unique_id=1769543 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(720, 14)
+
+[node name="Spectator75" parent="." unique_id=87033077 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(883, 17)
+
+[node name="Spectator76" parent="." unique_id=733321810 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(753, 17)
+scale = Vector2(-1, 1)
+
+[node name="Spectator80" parent="." unique_id=1183385016 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(194, 16)
+
+[node name="Spectator81" parent="." unique_id=139672548 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(266, 18)
+scale = Vector2(-1, 1)
+
+[node name="Spectator82" parent="." unique_id=1548507087 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(334, 13)
+
+[node name="Spectator83" parent="." unique_id=2083201002 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(497, 17)
+scale = Vector2(-1, 1)
+
+[node name="Spectator77" parent="." unique_id=736231892 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(582, 16)
+scale = Vector2(-1, 1)
+
+[node name="Spectator78" parent="." unique_id=338940282 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(556, 14)
+scale = Vector2(-1, 1)
+
+[node name="Spectator79" parent="." unique_id=1138405558 instance=ExtResource("1_wbor0")]
+z_index = -1
+position = Vector2(633, 14)
+scale = Vector2(-1, 1)
+
+[node name="Spectator52" parent="." unique_id=933141976 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(12, 306)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+
+[node name="Spectator45" parent="." unique_id=1563818603 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(16, 149)
+scale = Vector2(-1, 1)
+
+[node name="Spectator46" parent="." unique_id=420020853 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(15, 180)
+scale = Vector2(-1, 1)
+
+[node name="Spectator47" parent="." unique_id=545458623 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(13, 201)
+scale = Vector2(-1, 1)
+
+[node name="Spectator48" parent="." unique_id=1293934176 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(14, 353)
+scale = Vector2(-1, 1)
+
+[node name="Spectator49" parent="." unique_id=1553682013 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(13, 379)
+scale = Vector2(-1, 1)
+
+[node name="Spectator50" parent="." unique_id=113045446 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(13, 424)
+scale = Vector2(-1, 1)
+
+[node name="Spectator51" parent="." unique_id=2107220447 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(14, 471)
+scale = Vector2(-1, 1)
+
+[node name="Spectator17" parent="." unique_id=156850783 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(915, 521)
+head_animation = "back"
+
+[node name="Spectator9" parent="." unique_id=494253928 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(812, 516)
+head_animation = "back"
+
+[node name="Spectator10" parent="." unique_id=2095481124 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(850, 515)
+head_animation = "back"
+
+[node name="Spectator11" parent="." unique_id=1709797301 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(885, 519)
+head_animation = "back"
+
+[node name="Spectator18" parent="." unique_id=921583354 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(781, 518)
+head_animation = "back"
+
+[node name="Spectator22" parent="." unique_id=854203625 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(615, 520)
+head_animation = "back"
+
+[node name="Spectator25" parent="." unique_id=1740995197 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(584, 522)
+head_animation = "back"
+
+[node name="Spectator30" parent="." unique_id=763141401 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(435, 516)
+head_animation = "back"
+
+[node name="Spectator31" parent="." unique_id=1904931421 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(470, 520)
+head_animation = "back"
+
+[node name="Spectator32" parent="." unique_id=1265039073 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(378, 521)
+head_animation = "back"
+
+[node name="Spectator33" parent="." unique_id=70599451 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(294, 521)
+head_animation = "back"
+
+[node name="Spectator36" parent="." unique_id=1928623037 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(210, 523)
+head_animation = "back"
+
+[node name="Spectator38" parent="." unique_id=2123173407 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(264, 522)
+head_animation = "back"
+
+[node name="Spectator39" parent="." unique_id=1329025486 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(179, 525)
+head_animation = "back"
+
+[node name="Spectator53" parent="." unique_id=55162993 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(98, 524)
+head_animation = "back"
+
+[node name="Spectator54" parent="." unique_id=2008851507 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(56, 526)
+head_animation = "back"
+
+[node name="Spectator28" parent="." unique_id=806330328 instance=ExtResource("1_wbor0")]
+z_index = 1
+position = Vector2(554, 520)
+head_animation = "back"
