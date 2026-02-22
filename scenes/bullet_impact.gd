@@ -1,5 +1,5 @@
 extends Node2D
-@export var lifetime: float = 0.5
+@export var lifetime: float = 0.3
 
 func _ready():
     await get_tree().create_timer(lifetime).timeout
