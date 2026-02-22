@@ -13,7 +13,7 @@ class_name PlayerManager
 # device_id -> player instance
 var device_to_player: Dictionary = {}
 # device_id -> slot index (1..max_players), optional
-var device_to_slot: Dictionary = {}
+# var device_to_slot: Dictionary = {}
 
 var num_connected_controllers := 0
 
@@ -39,14 +39,14 @@ func _on_joy_connection_changed(device: int, connected: bool) -> void:
         num_connected_controllers += 1
     else:
         num_connected_controllers -= 1;
-        
+
         # Disconnected
         if device_to_player.has(device):
             var p: Player = device_to_player[device]
             GameEvents.player_disconnect.emit(device, p)
             p.queue_free()
             device_to_player.erase(device)
-            device_to_slot.erase(device)
+            DeviceSlotMap.device_to_slot.erase(device)
 
 func _is_intentional_joypad_event(event) -> bool:
     if (event is InputEventJoypadMotion) or (event is InputEventJoypadButton):
@@ -92,8 +92,8 @@ func _event_device(event: InputEvent) -> Variant:
 func _try_join(device: int) -> bool:
     if device_to_player.size() >= max_players:
         return false
-
-    var slot := _next_free_slot()
+    
+    var slot : int = DeviceSlotMap.device_to_slot.get(device) if DeviceSlotMap.device_to_slot.has(device) else _get_next_free_slot()
     if slot == -1:
         return false
 
@@ -114,13 +114,13 @@ func _spawn_player(device_id: int, player_slot: int) -> Player:
     p.show()
     
     device_to_player[device_id] = p
-    device_to_slot[device_id] = player_slot
+    DeviceSlotMap.device_to_slot[device_id] = player_slot
     p.respawn_timer.timeout.connect(_respawn_player.bind(p))
     return p
 
-func _next_free_slot() -> int:
+func _get_next_free_slot() -> int:
     var used := {}
-    for s in device_to_slot.values():
+    for s in DeviceSlotMap.device_to_slot.values():
         used[s] = true
     for i in range(1, max_players + 1):
         if not used.has(i):
