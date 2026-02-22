@@ -16,12 +16,13 @@ func _on_score_changed(score: Dictionary[int, int]):
     player_names.sort_custom(func(a, b):
         return score[a] > score[b]
     )
-    for i in range(rows.size()):
-        var row: ScoreBoardRow = rows[i]
-        var device_id = player_names[i]
+    for i in range(player_names.size()):
+        var row: ScoreBoardRow = rows.get(i)
+        var device_id = player_names.get(i)
         row.name_label.text = 'player%s' % device_id
         row.score_label.text = str(score.get(device_id))
         row.material = device_id_material_map.get(device_id)
+        
         
 func _on_player_join(device_id: int, player: Player):
     var new_row: ScoreBoardRow = score_row_scene.instantiate()

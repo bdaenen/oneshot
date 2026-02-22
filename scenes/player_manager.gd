@@ -31,7 +31,8 @@ func _on_joy_connection_changed(device: int, connected: bool) -> void:
         
         # Disconnected
         if device_to_player.has(device):
-            var p: Node = device_to_player[device]
+            var p: Player = device_to_player[device]
+            GameEvents.player_disconnect.emit(device, p)
             p.queue_free()
             device_to_player.erase(device)
             device_to_slot.erase(device)

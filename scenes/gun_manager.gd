@@ -9,6 +9,7 @@ var _last_gun_spawn := Vector2.ZERO
 
 func _ready() -> void:
     GameEvents.gun_fired.connect(_on_gun_fire)
+    GameEvents.player_disconnect.connect(_on_player_disconnect)
 
 func spawn_gun(spawn_position: Vector2, velocity: Vector2 = Vector2.ZERO, rotation_force: float = 0.0):
     if gun_scene == null:
@@ -29,7 +30,7 @@ func _on_gun_pickup(player: Player, gun: Gun):
     player.pickup_gun(gun)
     gun.queue_free()
     
-func _on_gun_fire(player: Player, _shot_dir: Vector2, _impact_pos: Vector2, _collider):
+func _on_gun_fire(player: Player, _shot_dir: Vector2 = Vector2.UP, _impact_pos: Vector2 = Vector2.ZERO, _collider = null):
     var player_pos: Vector2 = player.global_position
     var approx_shape = RectangleShape2D.new()
     approx_shape.size = Vector2(24, 14) # TODO: make this dynamic, this is the hardcoded size of the gun rigidbody collision shape.
@@ -44,6 +45,11 @@ func _on_gun_fire(player: Player, _shot_dir: Vector2, _impact_pos: Vector2, _col
             break
     var launch_force = randf_range(gun_launch_force_min, gun_launch_force_max) * random_dir
     spawn_gun(spawn_position, launch_force, gun_launch_angular_force)
+
+func _on_player_disconnect(device: int, player: Player):
+    if player.can_fire:
+        # hacky way to respawn the gun around the disconnected player
+        _on_gun_fire(player)
 
 func is_spawn_position_available(
     candidate: Vector2,
