@@ -1,15 +1,15 @@
 extends Node2D
 
-@onready var gun_spawn_locations: Node2D = $GunSpawnLocations
-@onready var player_manager: PlayerManager = $PlayerManager
-@onready var score_board: ScoreBoard = $UI/ScoreBoard
-@onready var post_fx: CanvasLayer = $PostFX
-@onready var gun_manager: GunManager = $GunManager
-@onready var score_tracker: ScoreTracker = $ScoreTracker
+@onready var gun_spawn_locations: Node2D = $Game/GunSpawnLocations
+@onready var player_manager: PlayerManager = $Game/PlayerManager
+@onready var score_board: ScoreBoard = $Game/UI/ScoreBoard
+@onready var post_fx: CanvasLayer = $Game/PostFX
+@onready var gun_manager: GunManager = $Game/GunManager
+@onready var score_tracker: ScoreTracker = $Game/ScoreTracker
+@onready var next_round_timer: Timer = $Game/UI/NextRoundTimer
+@onready var gun_flash_rect: ColorRect = $Game/PostFX/GunFlashRect
 
 var gun_instance: Gun = null
-var victory_score: int = 5
-var round_started: bool = false
 
 func _ready():
     post_fx.show()
@@ -19,19 +19,24 @@ func _ready():
     var spawn_location: Vector2 = spawn_area.get_random_location()
     gun_manager.spawn_gun(spawn_location)
     GameEvents.player_hit.connect(_on_player_hit)
+    GameEvents.game_finished.connect(_on_game_finished)
+    next_round_timer.timeout.connect(_on_next_round_timer)
     
 func _process(_delta) -> void:
-    if player_manager.get_player_count() > 1:
-        round_started = true;
-        # TODO: add UI for ready screen
+    if not next_round_timer.is_stopped():
+        score_board.update_next_round_counter(next_round_timer.time_left)
+        
         
 func _on_player_hit(firing_player: Player, _hit_player: Player, _impact_point) -> void:
     score_tracker.increment_score(firing_player.device_id)
-    if score_tracker.score.get(firing_player.device_id) >= victory_score:
-        post_fx.hide()
-        score_board.show()
-        get_tree().paused = true
-        
-        print('a winrar is you')
-        
-        pass
+
+func _on_game_finished(_score: Dictionary[int, int]) -> void:
+    post_fx.hide()
+    score_board.show()
+    next_round_timer.start()
+    gun_flash_rect.material.set_shader_parameter("flash", 0.0)
+    get_tree().paused = true
+    
+func _on_next_round_timer():
+    score_board.update_next_round_counter(0)
+    GameEvents.game_restart.emit()

@@ -4,4 +4,7 @@ extends Node2D
 # What is wrong with me???
 func _ready() -> void:
     for child: Player in get_children():
-        child.respawn_timer.timeout.connect(player_manager._respawn_player.bind(child))
+        if OS.is_debug_build():
+            child.respawn_timer.timeout.connect(player_manager._respawn_player.bind(child))
+        else:
+            child.queue_free()
