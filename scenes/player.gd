@@ -6,6 +6,7 @@ class_name Player
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var dodge_timer: Timer = $DodgeTimer
+@onready var respawn_timer: Timer = $RespawnTimer
 @onready var shot_cooldown: Timer = $ShotCooldown  # Make sure we always have some cooldown even if gun respawns on top of the player
 @onready var gun_origin: Node2D = $Hand/GunOrigin
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D

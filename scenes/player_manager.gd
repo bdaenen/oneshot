@@ -3,6 +3,7 @@ class_name PlayerManager
 
 @export var player_scene: PackedScene
 @export var max_players := 4
+@export var TestPlayers: Node2D
 @onready var player_join_message: PlayerJoinMessage = $PlayerJoinMessage
 
 # device_id -> player instance
@@ -11,8 +12,6 @@ var device_to_player: Dictionary = {}
 var device_to_slot: Dictionary = {}
 
 var num_connected_controllers := 0
-
-var player_respawn_timers: Dictionary[int, Timer] = {}
 
 func _ready() -> void:
     Input.joy_connection_changed.connect(_on_joy_connection_changed)
@@ -91,14 +90,7 @@ func _spawn_player(device_id: int, player_slot: int) -> void:
     
     device_to_player[device_id] = p
     device_to_slot[device_id] = player_slot
-    var timer: Timer = Timer.new()
-    timer.one_shot = true
-    timer.wait_time = 5.0
-    add_child(timer)
-    
-    timer.timeout.connect(_respawn_player.bind(device_id))
-    player_respawn_timers[device_id] = timer
-    
+    p.respawn_timer.timeout.connect(_respawn_player.bind(p))    
 
 func _next_free_slot() -> int:
     var used := {}
@@ -112,7 +104,7 @@ func _next_free_slot() -> int:
 # signal player_hit(player_firing: Player, player_hit: Player, impact_pos: Vector2)
 func _on_player_hit(_player_firing: Player, player_hit: Player, _impact_pos: Vector2) -> void:
     player_hit.kill()
-    player_respawn_timers.get(player_hit.device_id).start()
+    player_hit.respawn_timer.start()
 
 func get_player_count() -> int:
     return device_to_player.size()
@@ -153,6 +145,6 @@ func _is_spawn_position_available(
     return false
 
 
-func _respawn_player(device: int):
-    print('respawn', device)
-    pass
+func _respawn_player(player: Player):
+    player.queue_free()
+    _spawn_player(player.device_id, player.player_slot)

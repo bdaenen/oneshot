@@ -10,6 +10,7 @@
 [ext_resource type="Material" uid="uid://0o01yyrqugre" path="res://shaders/gunflash.tres" id="6_4ag8t"]
 [ext_resource type="PackedScene" uid="uid://dxtxcbeof5y0w" path="res://scenes/GunSpawnArea.tscn" id="6_dpxgc"]
 [ext_resource type="PackedScene" uid="uid://bvxyxnunu211y" path="res://scenes/CameraShaker.tscn" id="8_oexds"]
+[ext_resource type="Script" uid="uid://dnql3g0ng5oqh" path="res://scenes/test_players.gd" id="9_ixwup"]
 [ext_resource type="Script" uid="uid://c03vbgnfguu4t" path="res://scenes/gun_manager.gd" id="9_naajo"]
 [ext_resource type="PackedScene" uid="uid://byf2u7ljjfhtx" path="res://scenes/AudioManager.tscn" id="10_41jku"]
 [ext_resource type="PackedScene" uid="uid://bxlg7kwf032ni" path="res://scenes/gui/score_board.tscn" id="13_8vbsj"]
@@ -70,8 +71,9 @@ texture = ExtResource("3_ajq0i")
 region_enabled = true
 region_rect = Rect2(0, 17, 62, 20)
 
-[node name="PlayerManager" parent="." unique_id=1698202323 instance=ExtResource("3_olpmc")]
+[node name="PlayerManager" parent="." unique_id=1698202323 node_paths=PackedStringArray("TestPlayers") instance=ExtResource("3_olpmc")]
 player_scene = ExtResource("2_wl4x5")
+TestPlayers = NodePath("../TestPlayers")
 
 [node name="ForegroundSprite2D" type="Sprite2D" parent="." unique_id=96936716]
 position = Vector2(477, 494)
@@ -190,7 +192,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Player" parent="." unique_id=568023689 instance=ExtResource("2_wl4x5")]
+[node name="TestPlayers" type="Node2D" parent="." unique_id=1113032886 node_paths=PackedStringArray("player_manager")]
+script = ExtResource("9_ixwup")
+player_manager = NodePath("../PlayerManager")
+
+[node name="Player" parent="TestPlayers" unique_id=568023689 instance=ExtResource("2_wl4x5")]
 position = Vector2(814, 196)
 player_slot = 0
 
