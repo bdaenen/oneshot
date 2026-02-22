@@ -2,6 +2,7 @@ class_name ScoreBoard
 extends Control
 @onready var vbox_container: VBoxContainer = $MarginContainer/Panel/VBoxContainer/MarginContainer/VBoxContainer
 @export var score_row_scene: PackedScene
+@onready var reset_time: Label = $MarginContainer/Panel/VBoxContainer/MarginContainer3/ResetTime/Label
 
 var rows: Array[ScoreBoardRow] = []
 var device_id_material_map: Dictionary[int, ShaderMaterial] = {}
@@ -33,6 +34,9 @@ func _on_player_join(device_id: int, player: Player):
     device_id_material_map[device_id] = player.get_player_material()
     new_row.material = player.get_player_material()
     rows.append(new_row)
+
+func update_next_round_counter(seconds: float):
+    reset_time.text = "Next round in %d..." % ceil(seconds)
 
 func _on_player_leave(_device_id: int, _player: Player):
     print('player left, updating scoreboard')

@@ -20,8 +20,8 @@ func _ready() -> void:
     _noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
     _noise.frequency = 0.8
     _noise.seed = randi()
-    GameEvents.gun_fired.connect(func(_player, shot_dir, impact_pos, _collider): consequential_shot(shot_dir, impact_pos))
-    GameEvents.player_hit.connect(func(_firing_player, _hit_player, impact_point: Vector2): impact_shake(impact_point))
+    GameEvents.gun_fired.connect(func(_player, shot_dir, impact_pos, _collider): impact_on_fire(shot_dir, impact_pos))
+    GameEvents.player_hit.connect(func(_firing_player, _hit_player, impact_point: Vector2): impact_on_hit(impact_point))
     # impact_pos: Vector2, kick_px: float, trauma_amount: float
 
 func add_trauma(amount: float) -> void:
@@ -54,7 +54,7 @@ func _process(dt: float) -> void:
     rotation = (nr * max_roll) * a
 
 # Effect to trigger on hit
-func impact_shake(impact_pos: Vector2, kick_px: float = 36.0, trauma_amount: float = .75) -> void:
+func impact_on_hit(impact_pos: Vector2, kick_px: float = 36.0, trauma_amount: float = .75) -> void:
     # Direction from camera center to impact.
     # Choose sign depending on feel:
     # - kick_dir = (impact_pos - global_position)  pushes camera *toward* impact
@@ -66,7 +66,7 @@ func impact_shake(impact_pos: Vector2, kick_px: float = 36.0, trauma_amount: flo
         add_trauma(trauma_amount)
 
 # Effect to trigger on hit
-func consequential_shot(shot_dir: Vector2, impact_pos: Vector2, impact_strength := 1.0) -> void:
+func impact_on_fire(shot_dir: Vector2, impact_pos: Vector2, impact_strength := 1.0) -> void:
     # 1) recoil (small)
     if shot_dir.length() > 0.0001:
         kick(-shot_dir, 9.0, 0.12)

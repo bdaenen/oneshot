@@ -22,6 +22,7 @@ linear_damp = 2.0
 script = ExtResource("1_h5px7")
 
 [node name="Gun" type="Sprite2D" parent="." unique_id=765411866]
+scale = Vector2(1.3, 1.3)
 texture = ExtResource("1_gp53h")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=933282141]
@@ -36,6 +37,10 @@ position = Vector2(-1, 0.5)
 shape = SubResource("RectangleShape2D_h5px7")
 
 [node name="BadCollisionRespawnTimer" type="Timer" parent="." unique_id=618281053]
+one_shot = true
+
+[node name="AreaActivationDelayTimer" type="Timer" parent="." unique_id=1190216305]
+wait_time = 0.5
 one_shot = true
 
 [connection signal="body_entered" from="." to="." method="_on_rigid_body_entered"]

@@ -4,6 +4,7 @@ class_name Gun
 @onready var area_2d: Area2D = $Area2D
 # Timer used for when the gun gets stuck in a body, or offscreen.
 @onready var bad_collision_respawn_timer: Timer = $BadCollisionRespawnTimer
+@onready var area_activation_delay_timer: Timer = $AreaActivationDelayTimer
 
 signal pickup(player: Player, gun: Gun)
 var screen_bounds: Vector2 = Vector2.ZERO
@@ -11,6 +12,9 @@ var screen_bounds: Vector2 = Vector2.ZERO
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
     area_2d.connect("body_entered", _on_body_entered)
+    area_2d.monitoring = false
+    area_activation_delay_timer.timeout.connect(func():area_2d.monitoring = true)
+    area_activation_delay_timer.start()
     bad_collision_respawn_timer.timeout.connect(_on_bad_collision_timeout)
     var width = ProjectSettings.get_setting("display/window/size/viewport_width")
     var height = ProjectSettings.get_setting("display/window/size/viewport_height")

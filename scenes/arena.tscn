@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://byf2u7ljjfhtx" path="res://scenes/AudioManager.tscn" id="10_41jku"]
 [ext_resource type="PackedScene" uid="uid://bxlg7kwf032ni" path="res://scenes/gui/score_board.tscn" id="13_8vbsj"]
 [ext_resource type="Script" uid="uid://hbf6d80k2xlc" path="res://autoload/ScoreTracker.gd" id="14_xsx6r"]
+[ext_resource type="PackedScene" uid="uid://dsok0qp3vg73n" path="res://scenes/gui/Portrait.tscn" id="15_a43o1"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oexds"]
 
@@ -55,33 +56,37 @@ size = Vector2(240, 144)
 size = Vector2(394, 120)
 
 [node name="Arena" type="Node2D" unique_id=2098265542]
+process_mode = 3
 script = ExtResource("1_olpmc")
 
-[node name="BackgroundSprite2D" type="Sprite2D" parent="." unique_id=1064501606]
+[node name="Game" type="Node2D" parent="." unique_id=1388454277]
+process_mode = 1
+
+[node name="BackgroundSprite2D" type="Sprite2D" parent="Game" unique_id=1064501606]
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_oexds")
 scale = Vector2(2, 2)
 texture = ExtResource("2_k1k1x")
 centered = false
 
-[node name="BoxesBackgroundSprite2D" type="Sprite2D" parent="." unique_id=259029993]
+[node name="BoxesBackgroundSprite2D" type="Sprite2D" parent="Game" unique_id=259029993]
 position = Vector2(540, 295)
 scale = Vector2(3, 3)
 texture = ExtResource("3_ajq0i")
 region_enabled = true
 region_rect = Rect2(0, 17, 62, 20)
 
-[node name="PlayerManager" parent="." unique_id=1698202323 instance=ExtResource("3_olpmc")]
+[node name="PlayerManager" parent="Game" unique_id=1698202323 instance=ExtResource("3_olpmc")]
 player_scene = ExtResource("2_wl4x5")
 idle_wait_time = 90.0
 
-[node name="ForegroundSprite2D" type="Sprite2D" parent="." unique_id=96936716]
+[node name="ForegroundSprite2D" type="Sprite2D" parent="Game" unique_id=96936716]
 z_index = 1
 position = Vector2(477, 494)
 scale = Vector2(2, 2)
 texture = ExtResource("5_ajq0i")
 
-[node name="BoxesForegroundSprite2D" type="Sprite2D" parent="." unique_id=459028195]
+[node name="BoxesForegroundSprite2D" type="Sprite2D" parent="Game" unique_id=459028195]
 z_index = 1
 position = Vector2(540, 238)
 scale = Vector2(3, 3)
@@ -89,105 +94,105 @@ texture = ExtResource("3_ajq0i")
 region_enabled = true
 region_rect = Rect2(0, 0, 62, 18)
 
-[node name="Pillar" type="StaticBody2D" parent="." unique_id=1429987703]
+[node name="Pillar" type="StaticBody2D" parent="Game" unique_id=1429987703]
 collision_layer = 2
 collision_mask = 7
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pillar" unique_id=504376318]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Pillar" unique_id=504376318]
 position = Vector2(517, 276)
 shape = SubResource("RectangleShape2D_olpmc")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Pillar" unique_id=380769644]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Game/Pillar" unique_id=380769644]
 position = Vector2(568, 283.75)
 shape = SubResource("RectangleShape2D_8vbsj")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Pillar" unique_id=136362528]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Game/Pillar" unique_id=136362528]
 position = Vector2(611.375, 287.75)
 shape = SubResource("RectangleShape2D_xsx6r")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="Pillar" unique_id=1451962305]
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Game/Pillar" unique_id=1451962305]
 position = Vector2(469.5, 263.5)
 shape = SubResource("RectangleShape2D_ixwup")
 
-[node name="Walls" type="StaticBody2D" parent="." unique_id=888995073]
+[node name="Walls" type="StaticBody2D" parent="Game" unique_id=888995073]
 collision_layer = 2
 collision_mask = 7
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=1172310693]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Walls" unique_id=1172310693]
 position = Vector2(941, 269.8125)
 shape = SubResource("RectangleShape2D_4ag8t")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls" unique_id=1297133341]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Game/Walls" unique_id=1297133341]
 position = Vector2(479.5, 33.75)
 shape = SubResource("RectangleShape2D_dpxgc")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls" unique_id=1773212449]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Game/Walls" unique_id=1773212449]
 position = Vector2(19.375, 270.875)
 shape = SubResource("RectangleShape2D_oexds")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="Walls" unique_id=1584913989]
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Game/Walls" unique_id=1584913989]
 position = Vector2(478.625, 519.625)
 shape = SubResource("RectangleShape2D_naajo")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Walls" unique_id=972860814]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Game/Walls" unique_id=972860814]
 position = Vector2(2.0000002, 32.999996)
 scale = Vector2(0.82, 0.819)
 polygon = PackedVector2Array(98, 364, 102.43902, 462.75943, 40.243896, 478.63245, 40, 355)
 
-[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Walls" unique_id=1918996432]
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Game/Walls" unique_id=1918996432]
 position = Vector2(10, 5)
 scale = Vector2(0.82, 0.82)
 polygon = PackedVector2Array(38, 67, 37, 161, 83, 159, 140, 126, 217, 127, 304, 101, 306, 67)
 
-[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Walls" unique_id=153785375]
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Game/Walls" unique_id=153785375]
 position = Vector2(4, 23)
 scale = Vector2(0.82, 0.82)
 polygon = PackedVector2Array(39, 269, 84, 269, 105, 237, 104, 209, 80, 159, 38, 160)
 
-[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Walls" unique_id=94802456]
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Game/Walls" unique_id=94802456]
 position = Vector2(5, 73.02702)
 scale = Vector2(0.82, 0.7579165)
 polygon = PackedVector2Array(173, 514, 40, 516, 40, 565, 258, 561, 258, 542, 220, 535, 213, 517)
 
-[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Walls" unique_id=990139886]
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Game/Walls" unique_id=990139886]
 position = Vector2(72, 41)
 scale = Vector2(0.82, 0.82)
 polygon = PackedVector2Array(1033, 558, 799, 559, 799, 543, 901, 506, 980, 506, 1033, 522)
 
-[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="Walls" unique_id=423660284]
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="Game/Walls" unique_id=423660284]
 position = Vector2(77, 12)
 scale = Vector2(0.82, 0.82)
 polygon = PackedVector2Array(743.9024, 48.780487, 752.439, 103.65854, 799, 122, 990, 137, 989, 221, 1016, 280, 1032, 280, 1031.7073, 50)
 
-[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="Walls" unique_id=945712734]
+[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="Game/Walls" unique_id=945712734]
 position = Vector2(-2, 5)
 polygon = PackedVector2Array(919, 310, 887, 323, 875, 356, 874, 377, 923, 393)
 
-[node name="GunSpawnLocations" type="Node2D" parent="." unique_id=982168393]
+[node name="GunSpawnLocations" type="Node2D" parent="Game" unique_id=982168393]
 
-[node name="GunSpawnArea" parent="GunSpawnLocations" unique_id=2040123988 instance=ExtResource("6_dpxgc")]
+[node name="GunSpawnArea" parent="Game/GunSpawnLocations" unique_id=2040123988 instance=ExtResource("6_dpxgc")]
 position = Vector2(269, 283)
 shape = SubResource("RectangleShape2D_41jku")
 
-[node name="GunSpawnArea2" parent="GunSpawnLocations" unique_id=343466814 instance=ExtResource("6_dpxgc")]
+[node name="GunSpawnArea2" parent="Game/GunSpawnLocations" unique_id=343466814 instance=ExtResource("6_dpxgc")]
 position = Vector2(754, 286)
 shape = SubResource("RectangleShape2D_k1k1x")
 
-[node name="GunSpawnArea3" parent="GunSpawnLocations" unique_id=1222709125 instance=ExtResource("6_dpxgc")]
+[node name="GunSpawnArea3" parent="Game/GunSpawnLocations" unique_id=1222709125 instance=ExtResource("6_dpxgc")]
 position = Vector2(548, 412)
 shape = SubResource("RectangleShape2D_ajq0i")
 
-[node name="GunSpawnArea4" parent="GunSpawnLocations" unique_id=227412222 instance=ExtResource("6_dpxgc")]
+[node name="GunSpawnArea4" parent="Game/GunSpawnLocations" unique_id=227412222 instance=ExtResource("6_dpxgc")]
 position = Vector2(483, 139)
 shape = SubResource("RectangleShape2D_a43o1")
 
-[node name="PostFX" type="CanvasLayer" parent="." unique_id=1042094621]
+[node name="PostFX" type="CanvasLayer" parent="Game" unique_id=1042094621]
 layer = 100
 visible = false
 
-[node name="GunFlashRect" type="ColorRect" parent="PostFX" unique_id=1662687436]
+[node name="GunFlashRect" type="ColorRect" parent="Game/PostFX" unique_id=1662687436]
 material = ExtResource("6_4ag8t")
 anchors_preset = 15
 anchor_right = 1.0
@@ -195,33 +200,58 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TestPlayers" type="Node2D" parent="." unique_id=1113032886 node_paths=PackedStringArray("player_manager")]
+[node name="TestPlayers" type="Node2D" parent="Game" unique_id=1113032886 node_paths=PackedStringArray("player_manager")]
 script = ExtResource("9_ixwup")
 player_manager = NodePath("../PlayerManager")
 
-[node name="Player" parent="TestPlayers" unique_id=568023689 instance=ExtResource("2_wl4x5")]
+[node name="Player" parent="Game/TestPlayers" unique_id=568023689 instance=ExtResource("2_wl4x5")]
 position = Vector2(814, 196)
 player_slot = 0
 
-[node name="CameraShaker" parent="." unique_id=1539169719 instance=ExtResource("8_oexds")]
+[node name="CameraShaker" parent="Game" unique_id=1539169719 instance=ExtResource("8_oexds")]
 
-[node name="GunManager" type="Node2D" parent="." unique_id=460775649]
+[node name="GunManager" type="Node2D" parent="Game" unique_id=460775649]
 script = ExtResource("9_naajo")
 gun_scene = ExtResource("2_xdvfk")
 
-[node name="AudioManager" parent="." unique_id=1884667075 instance=ExtResource("10_41jku")]
+[node name="AudioManager" parent="Game" unique_id=1884667075 instance=ExtResource("10_41jku")]
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=570856679]
+[node name="UI" type="CanvasLayer" parent="Game" unique_id=570856679]
 process_mode = 3
 
-[node name="ScoreBoard" parent="UI" unique_id=22598879 instance=ExtResource("13_8vbsj")]
+[node name="ScoreBoard" parent="Game/UI" unique_id=22598879 instance=ExtResource("13_8vbsj")]
 visible = false
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="ScoreTracker" type="Node" parent="." unique_id=474596150]
+[node name="NextRoundTimer" type="Timer" parent="Game/UI" unique_id=1437093160]
+process_mode = 3
+wait_time = 10.0
+one_shot = true
+
+[node name="Portrait" parent="Game/UI" unique_id=752469870 node_paths=PackedStringArray("player_manager") instance=ExtResource("15_a43o1")]
+position = Vector2(6, 5)
+player_manager = NodePath("../../PlayerManager")
+
+[node name="Portrait2" parent="Game/UI" unique_id=461346824 node_paths=PackedStringArray("player_manager") instance=ExtResource("15_a43o1")]
+position = Vector2(915, 5)
+device_index = 1
+player_manager = NodePath("../../PlayerManager")
+
+[node name="Portrait3" parent="Game/UI" unique_id=548717530 node_paths=PackedStringArray("player_manager") instance=ExtResource("15_a43o1")]
+position = Vector2(6, 470)
+device_index = 2
+player_manager = NodePath("../../PlayerManager")
+
+[node name="Portrait4" parent="Game/UI" unique_id=860487782 node_paths=PackedStringArray("attached_player", "player_manager") instance=ExtResource("15_a43o1")]
+position = Vector2(915, 471)
+device_index = 3
+attached_player = NodePath("../../TestPlayers/Player")
+player_manager = NodePath("../../PlayerManager")
+
+[node name="ScoreTracker" type="Node" parent="Game" unique_id=474596150]
 script = ExtResource("14_xsx6r")
 metadata/_custom_type_script = "uid://hbf6d80k2xlc"
 
-[node name="IdleTimer" type="Timer" parent="." unique_id=1095846929]
+[node name="IdleTimer" type="Timer" parent="Game" unique_id=1095846929]
 wait_time = 60.0

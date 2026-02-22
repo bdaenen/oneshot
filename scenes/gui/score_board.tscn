@@ -5,6 +5,17 @@
 [ext_resource type="Shader" uid="uid://52h8exlgh2pc" path="res://scenes/gui/score_board.gdshader" id="2_pivj0"]
 [ext_resource type="FontFile" uid="uid://cib61gypod66" path="res://assets/fonts/04B_03__.TTF" id="3_6tt0m"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6tt0m"]
+bg_color = Color(0, 0, 0, 0.49411765)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xqybt"]
 shader = ExtResource("2_pivj0")
 
@@ -38,6 +49,7 @@ theme_override_constants/margin_bottom = 75
 
 [node name="Panel" type="Panel" parent="MarginContainer" unique_id=907852466]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6tt0m")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel" unique_id=768061369]
 layout_mode = 1
@@ -47,11 +59,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer" unique_id=649374709]
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer" unique_id=701356759]
+layout_mode = 2
+theme_override_constants/margin_top = 24
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer/MarginContainer2" unique_id=649374709]
 layout_mode = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="MarginContainer/Panel/VBoxContainer/HBoxContainer" unique_id=233086243]
+[node name="Label" type="Label" parent="MarginContainer/Panel/VBoxContainer/MarginContainer2/HBoxContainer" unique_id=233086243]
 material = SubResource("ShaderMaterial_xqybt")
 layout_mode = 2
 size_flags_horizontal = 4
@@ -68,3 +84,17 @@ theme_override_constants/margin_bottom = 25
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/VBoxContainer/MarginContainer" unique_id=539472281]
 layout_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer" unique_id=767904714]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/margin_bottom = 12
+
+[node name="ResetTime" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer/MarginContainer3" unique_id=543598645]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/VBoxContainer/MarginContainer3/ResetTime" unique_id=709631145]
+layout_mode = 2
+text = "Next round in...
+"
+horizontal_alignment = 1

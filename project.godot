@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="oneshot"
-run/main_scene="uid://cuwu1qg4n1am6"
+run/main_scene="uid://defbchh7as5qb"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 GameEvents="*uid://bf22lgodtwvvg"
+DeviceSlotMap="*uid://dd4cgrci1n3"
 
 [display]
 

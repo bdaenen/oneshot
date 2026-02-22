@@ -19,6 +19,7 @@ class_name Player
 
 @onready var spawn_shader_material := sprite_2d.material as ShaderMaterial
 
+var player_hue: float = 0.0
 var is_alive: bool = true
 
 # --- Normal movement ---
@@ -147,6 +148,7 @@ func _start_dodge() -> void:
     can_dodge = false
     dodge_queued = false
     dodge_timer.start()
+    GameEvents.dodge_performed.emit(self)
     # Choose dodge direction priority: move -> aim -> last_move
     var dir := Vector2.ZERO
     if move.length() > 0.2:
@@ -178,6 +180,12 @@ func _process_rotation(delta):
         else:
             aim_dir = candidate
             hand.rotation = lerp_angle(hand.rotation, aim_dir.angle() + PI, clamp(turn_speed * delta, 0.0, 1.0))
+            if cos(hand.rotation) >= 0:
+                gun_sprite_2d.flip_v = false
+                gun_sprite_2d.offset.y = -12
+            else:
+                gun_sprite_2d.flip_v = true
+                gun_sprite_2d.offset.y = -5
 
 func _apply_deadzone(v: float, dz: float) -> float:
     return 0.0 if abs(v) < dz else v
@@ -224,7 +232,7 @@ func kill() -> void:
 
 # ------- TODO refactor
 func trigger_flash():
-    var flash_rect := get_tree().current_scene.get_node("PostFX/GunFlashRect")
+    var flash_rect := get_tree().current_scene.get_node("Game/PostFX/GunFlashRect")
     var mat := flash_rect.material as ShaderMaterial
     var uv = position / get_viewport_rect().size
 
@@ -252,7 +260,7 @@ func _play_spawn_animation():
 func _ready() -> void:
     z_index = 1
     # Set the color of the body according to the player index
-    var player_hue: float = (player_slot / 4.0) - 1.0
+    player_hue = (player_slot / 4.0) - 1.0
     print("Setting player " + str(player_slot) + " hue to " + str(player_hue))
     body_sprite_2d.material = body_sprite_2d.material.duplicate()  # Make every material unique
     body_sprite_2d.material.set_shader_parameter("hue_shift", player_hue)
