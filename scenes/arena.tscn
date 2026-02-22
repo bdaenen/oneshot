@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://c03vbgnfguu4t" path="res://scenes/gun_manager.gd" id="9_naajo"]
 [ext_resource type="PackedScene" uid="uid://byf2u7ljjfhtx" path="res://scenes/AudioManager.tscn" id="10_41jku"]
 [ext_resource type="PackedScene" uid="uid://bxlg7kwf032ni" path="res://scenes/gui/score_board.tscn" id="13_8vbsj"]
+[ext_resource type="PackedScene" uid="uid://rkawbionrjqy" path="res://scenes/SpectatorCrowd.tscn" id="14_ow1aj"]
 [ext_resource type="Script" uid="uid://hbf6d80k2xlc" path="res://autoload/ScoreTracker.gd" id="14_xsx6r"]
 [ext_resource type="PackedScene" uid="uid://dsok0qp3vg73n" path="res://scenes/gui/Portrait.tscn" id="15_a43o1"]
 
@@ -62,12 +63,23 @@ script = ExtResource("1_olpmc")
 [node name="Game" type="Node2D" parent="." unique_id=1388454277]
 process_mode = 1
 
+[node name="ColorRect" type="ColorRect" parent="Game" unique_id=1687804367]
+z_index = -31
+offset_left = -128.0
+offset_top = -117.0
+offset_right = 1080.0
+offset_bottom = 703.0
+color = Color(0.039215688, 0.03137255, 0.08235294, 1)
+
 [node name="BackgroundSprite2D" type="Sprite2D" parent="Game" unique_id=1064501606]
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_oexds")
 scale = Vector2(2, 2)
 texture = ExtResource("2_k1k1x")
 centered = false
+offset = Vector2(0, 12.368)
+region_enabled = true
+region_rect = Rect2(0, 12.368446, 480, 257.63156)
 
 [node name="BoxesBackgroundSprite2D" type="Sprite2D" parent="Game" unique_id=259029993]
 position = Vector2(540, 295)
@@ -255,3 +267,5 @@ metadata/_custom_type_script = "uid://hbf6d80k2xlc"
 
 [node name="IdleTimer" type="Timer" parent="Game" unique_id=1095846929]
 wait_time = 60.0
+
+[node name="SpectatorCrowd" parent="." unique_id=497980971 instance=ExtResource("14_ow1aj")]
