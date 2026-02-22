@@ -46,7 +46,7 @@ func _on_gun_fire(player: Player, _shot_dir: Vector2 = Vector2.UP, _impact_pos: 
     var launch_force = randf_range(gun_launch_force_min, gun_launch_force_max) * random_dir
     spawn_gun(spawn_position, launch_force, gun_launch_angular_force)
 
-func _on_player_disconnect(device: int, player: Player):
+func _on_player_disconnect(_device: int, player: Player):
     if player.can_fire:
         # hacky way to respawn the gun around the disconnected player
         _on_gun_fire(player)

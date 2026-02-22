@@ -87,48 +87,50 @@ size = Vector2(958.75, 41.25)
 [node name="HowToPlay" type="Node2D" unique_id=1188646050]
 script = ExtResource("1_0yld0")
 
-[node name="BackgroundSprite2D" type="Sprite2D" parent="." unique_id=1892718718]
+[node name="Game" type="Node2D" parent="." unique_id=1114470697]
+
+[node name="BackgroundSprite2D" type="Sprite2D" parent="Game" unique_id=1892718718]
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_wtqim")
 scale = Vector2(2, 2)
 texture = ExtResource("1_111e3")
 centered = false
 
-[node name="PlayerManager" parent="." unique_id=1698202323 instance=ExtResource("2_fj6bh")]
+[node name="PlayerManager" parent="Game" unique_id=1698202323 instance=ExtResource("2_fj6bh")]
 player_scene = ExtResource("3_0yld0")
 force_message = true
 
-[node name="Label2" parent="PlayerManager/PlayerJoinMessage/CanvasLayer/PlayerJoinMessageControl/HBoxContainer" parent_id_path=PackedInt32Array(1698202323, 1478487870, 475820963, 1209600986) index="2" unique_id=1633058736]
+[node name="Label2" parent="Game/PlayerManager/PlayerJoinMessage/CanvasLayer/PlayerJoinMessageControl/HBoxContainer" parent_id_path=PackedInt32Array(1698202323, 1478487870, 475820963, 1209600986) index="2" unique_id=1633058736]
 text = "to start the game"
 
-[node name="ForegroundSprite2D" type="Sprite2D" parent="." unique_id=2124800575]
+[node name="ForegroundSprite2D" type="Sprite2D" parent="Game" unique_id=2124800575]
 z_index = 1
 position = Vector2(477, 494)
 scale = Vector2(2, 2)
 texture = ExtResource("4_duvkn")
 
-[node name="GunSpawnLocations" type="Node2D" parent="." unique_id=1306528]
+[node name="GunSpawnLocations" type="Node2D" parent="Game" unique_id=1306528]
 
-[node name="GunSpawnArea" parent="GunSpawnLocations" unique_id=2040123988 instance=ExtResource("5_0pct3")]
+[node name="GunSpawnArea" parent="Game/GunSpawnLocations" unique_id=2040123988 instance=ExtResource("5_0pct3")]
 position = Vector2(269, 283)
 shape = SubResource("RectangleShape2D_6m2t1")
 
-[node name="GunSpawnArea2" parent="GunSpawnLocations" unique_id=1472212523 instance=ExtResource("5_0pct3")]
+[node name="GunSpawnArea2" parent="Game/GunSpawnLocations" unique_id=1472212523 instance=ExtResource("5_0pct3")]
 position = Vector2(754, 286)
 shape = SubResource("RectangleShape2D_co6rw")
 
-[node name="GunSpawnArea3" parent="GunSpawnLocations" unique_id=1905970686 instance=ExtResource("5_0pct3")]
+[node name="GunSpawnArea3" parent="Game/GunSpawnLocations" unique_id=1905970686 instance=ExtResource("5_0pct3")]
 position = Vector2(548, 412)
 shape = SubResource("RectangleShape2D_t87ug")
 
-[node name="GunSpawnArea4" parent="GunSpawnLocations" unique_id=1039949044 instance=ExtResource("5_0pct3")]
+[node name="GunSpawnArea4" parent="Game/GunSpawnLocations" unique_id=1039949044 instance=ExtResource("5_0pct3")]
 position = Vector2(483, 139)
 shape = SubResource("RectangleShape2D_upud8")
 
-[node name="PostFX" type="CanvasLayer" parent="." unique_id=435036446]
+[node name="PostFX" type="CanvasLayer" parent="Game" unique_id=435036446]
 layer = 100
 
-[node name="GunFlashRect" type="ColorRect" parent="PostFX" unique_id=1254540639]
+[node name="GunFlashRect" type="ColorRect" parent="Game/PostFX" unique_id=1254540639]
 material = ExtResource("6_h6dap")
 anchors_preset = 15
 anchor_right = 1.0
@@ -136,29 +138,29 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CameraShaker" parent="." unique_id=1539169719 instance=ExtResource("8_86x05")]
+[node name="CameraShaker" parent="Game" unique_id=1539169719 instance=ExtResource("8_86x05")]
 
-[node name="GunManager" type="Node2D" parent="." unique_id=95505949]
+[node name="GunManager" type="Node2D" parent="Game" unique_id=95505949]
 script = ExtResource("9_j4lwe")
 gun_scene = ExtResource("10_lts66")
 
-[node name="AudioManager" parent="." unique_id=1884667075 instance=ExtResource("11_6inub")]
+[node name="AudioManager" parent="Game" unique_id=1884667075 instance=ExtResource("11_6inub")]
 
-[node name="TutorialManager" type="Node2D" parent="." unique_id=1345331557]
+[node name="TutorialManager" type="Node2D" parent="Game" unique_id=1345331557]
 script = ExtResource("12_fj6bh")
 
-[node name="TutorialGun" type="Node2D" parent="TutorialManager" unique_id=1926776290 node_paths=PackedStringArray("gun_manager", "player_manager")]
+[node name="TutorialGun" type="Node2D" parent="Game/TutorialManager" unique_id=1926776290 node_paths=PackedStringArray("gun_manager", "player_manager")]
 script = ExtResource("13_0yld0")
 gun_manager = NodePath("../../GunManager")
 player_manager = NodePath("../../PlayerManager")
 
-[node name="nodes" type="Node2D" parent="TutorialManager/TutorialGun" unique_id=1123232529]
+[node name="nodes" type="Node2D" parent="Game/TutorialManager/TutorialGun" unique_id=1123232529]
 visible = false
 
-[node name="UI" type="CanvasLayer" parent="TutorialManager/TutorialGun/nodes" unique_id=1492063095]
+[node name="UI" type="CanvasLayer" parent="Game/TutorialManager/TutorialGun/nodes" unique_id=1492063095]
 visible = false
 
-[node name="MarginContainer" type="MarginContainer" parent="TutorialManager/TutorialGun/nodes/UI" unique_id=1676747551]
+[node name="MarginContainer" type="MarginContainer" parent="Game/TutorialManager/TutorialGun/nodes/UI" unique_id=1676747551]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -168,128 +170,128 @@ offset_bottom = 16.0
 grow_horizontal = 2
 theme_override_constants/margin_top = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TutorialManager/TutorialGun/nodes/UI/MarginContainer" unique_id=1210223865]
+[node name="VBoxContainer" type="VBoxContainer" parent="Game/TutorialManager/TutorialGun/nodes/UI/MarginContainer" unique_id=1210223865]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="TutorialManager/TutorialGun/nodes/UI/MarginContainer/VBoxContainer" unique_id=1762025513]
+[node name="MarginContainer" type="MarginContainer" parent="Game/TutorialManager/TutorialGun/nodes/UI/MarginContainer/VBoxContainer" unique_id=1762025513]
 layout_mode = 2
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 0
 
-[node name="Label" type="Label" parent="TutorialManager/TutorialGun/nodes/UI/MarginContainer/VBoxContainer/MarginContainer" unique_id=723735377]
+[node name="Label" type="Label" parent="Game/TutorialManager/TutorialGun/nodes/UI/MarginContainer/VBoxContainer/MarginContainer" unique_id=723735377]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "How to play"
 label_settings = SubResource("LabelSettings_0yld0")
 
-[node name="CurrentLabel" type="MarginContainer" parent="TutorialManager/TutorialGun/nodes/UI/MarginContainer/VBoxContainer" unique_id=266500850]
+[node name="CurrentLabel" type="MarginContainer" parent="Game/TutorialManager/TutorialGun/nodes/UI/MarginContainer/VBoxContainer" unique_id=266500850]
 layout_mode = 2
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 16
 
-[node name="Label" type="Label" parent="TutorialManager/TutorialGun/nodes/UI/MarginContainer/VBoxContainer/CurrentLabel" unique_id=2124586527]
+[node name="Label" type="Label" parent="Game/TutorialManager/TutorialGun/nodes/UI/MarginContainer/VBoxContainer/CurrentLabel" unique_id=2124586527]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Welcome to ONESHOT!"
 label_settings = SubResource("LabelSettings_duvkn")
 
-[node name="Player" parent="TutorialManager/TutorialGun/nodes" unique_id=1798512397 instance=ExtResource("3_0yld0")]
+[node name="Player" parent="Game/TutorialManager/TutorialGun/nodes" unique_id=1798512397 instance=ExtResource("3_0yld0")]
 visible = false
 position = Vector2(205, 228)
 player_slot = 0
 
-[node name="Player2" parent="TutorialManager/TutorialGun/nodes" unique_id=1216182727 instance=ExtResource("3_0yld0")]
+[node name="Player2" parent="Game/TutorialManager/TutorialGun/nodes" unique_id=1216182727 instance=ExtResource("3_0yld0")]
 visible = false
 position = Vector2(646, 393)
 
-[node name="UIAnimationPlayer" type="AnimationPlayer" parent="TutorialManager/TutorialGun/nodes" unique_id=586341665]
+[node name="UIAnimationPlayer" type="AnimationPlayer" parent="Game/TutorialManager/TutorialGun/nodes" unique_id=586341665]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_0pct3")
 
-[node name="GunSpawnTimer" type="Timer" parent="TutorialManager/TutorialGun/nodes" unique_id=1554636628]
+[node name="GunSpawnTimer" type="Timer" parent="Game/TutorialManager/TutorialGun/nodes" unique_id=1554636628]
 wait_time = 2.5
 one_shot = true
 
-[node name="GunPickupTimer" type="Timer" parent="TutorialManager/TutorialGun/nodes" unique_id=455202659]
+[node name="GunPickupTimer" type="Timer" parent="Game/TutorialManager/TutorialGun/nodes" unique_id=455202659]
 wait_time = 0.5
 one_shot = true
 
-[node name="AimTimer" type="Timer" parent="TutorialManager/TutorialGun/nodes" unique_id=1977015643]
+[node name="AimTimer" type="Timer" parent="Game/TutorialManager/TutorialGun/nodes" unique_id=1977015643]
 wait_time = 2.0
 one_shot = true
 
-[node name="ShootTimer" type="Timer" parent="TutorialManager/TutorialGun/nodes" unique_id=338921966]
+[node name="ShootTimer" type="Timer" parent="Game/TutorialManager/TutorialGun/nodes" unique_id=338921966]
 one_shot = true
 
-[node name="RecoilTimer" type="Timer" parent="TutorialManager/TutorialGun/nodes" unique_id=1842786294]
+[node name="RecoilTimer" type="Timer" parent="Game/TutorialManager/TutorialGun/nodes" unique_id=1842786294]
 wait_time = 3.0
 one_shot = true
 
-[node name="DodgeTimer" type="Timer" parent="TutorialManager/TutorialGun/nodes" unique_id=159188297]
+[node name="DodgeTimer" type="Timer" parent="Game/TutorialManager/TutorialGun/nodes" unique_id=159188297]
 wait_time = 3.0
 one_shot = true
 
-[node name="EndTimer" type="Timer" parent="TutorialManager/TutorialGun/nodes" unique_id=94609812]
+[node name="EndTimer" type="Timer" parent="Game/TutorialManager/TutorialGun/nodes" unique_id=94609812]
 
-[node name="Walls" type="StaticBody2D" parent="." unique_id=146276086]
+[node name="Walls" type="StaticBody2D" parent="Game" unique_id=146276086]
 collision_layer = 2
 collision_mask = 7
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=1986305781]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Walls" unique_id=1986305781]
 position = Vector2(941, 269.8125)
 shape = SubResource("RectangleShape2D_0yld0")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls" unique_id=744654253]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Game/Walls" unique_id=744654253]
 position = Vector2(479.5, 33.75)
 shape = SubResource("RectangleShape2D_duvkn")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls" unique_id=191561574]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Game/Walls" unique_id=191561574]
 position = Vector2(19.375, 270.875)
 shape = SubResource("RectangleShape2D_0pct3")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="Walls" unique_id=1731416480]
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Game/Walls" unique_id=1731416480]
 position = Vector2(478.625, 519.625)
 shape = SubResource("RectangleShape2D_h6dap")
 
-[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Walls" unique_id=1090177673]
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Game/Walls" unique_id=1090177673]
 position = Vector2(10, 5)
 scale = Vector2(0.82, 0.82)
 polygon = PackedVector2Array(38, 67, 37, 161, 83, 159, 140, 126, 217, 127, 304, 101, 306, 67)
 
-[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Walls" unique_id=706991657]
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Game/Walls" unique_id=706991657]
 position = Vector2(4, 23)
 scale = Vector2(0.82, 0.82)
 polygon = PackedVector2Array(30.487808, 384.14636, 96.34146, 380.48782, 105, 237, 104, 209, 89.02439, 130.48781, 41.463417, 130.48781)
 
-[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Walls" unique_id=1375460668]
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Game/Walls" unique_id=1375460668]
 position = Vector2(5, 87.25008)
 scale = Vector2(0.82, 0.7334067)
 polygon = PackedVector2Array(173, 514, 40, 516, 40, 565, 258, 561, 258, 542, 220, 535, 213, 517)
 
-[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Walls" unique_id=296070838]
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Game/Walls" unique_id=296070838]
 position = Vector2(72, 41)
 scale = Vector2(0.82, 0.82)
 polygon = PackedVector2Array(1033, 558, 799, 559, 799, 543, 901, 506, 980, 506, 1033, 522)
 
-[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="Walls" unique_id=444931143]
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="Game/Walls" unique_id=444931143]
 position = Vector2(77, 12)
 scale = Vector2(0.82, 0.82)
 polygon = PackedVector2Array(743.9024, 48.780487, 752.439, 103.65854, 799, 122, 990, 137, 989, 221, 1016, 280, 1032, 280, 1031.7073, 50)
 
-[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="Walls" unique_id=1354709186]
+[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="Game/Walls" unique_id=1354709186]
 position = Vector2(-2, 5)
 polygon = PackedVector2Array(927, 234, 898, 215, 875, 356, 874, 377, 923, 393)
 
-[node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="Walls" unique_id=590560589]
+[node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="Game/Walls" unique_id=590560589]
 position = Vector2(2.0000002, 32.999996)
 scale = Vector2(0.82, 0.819)
 polygon = PackedVector2Array(98, 364, 128.04877, 520.1465, 41.46341, 532.3565, 40, 355)
 
-[editable path="PlayerManager"]
-[editable path="PlayerManager/PlayerJoinMessage"]
-[editable path="PlayerManager/PlayerJoinMessage/CanvasLayer/PlayerJoinMessageControl"]
+[editable path="Game/PlayerManager"]
+[editable path="Game/PlayerManager/PlayerJoinMessage"]
+[editable path="Game/PlayerManager/PlayerJoinMessage/CanvasLayer/PlayerJoinMessageControl"]

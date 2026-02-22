@@ -225,7 +225,7 @@ func kill() -> void:
 
 # ------- TODO refactor
 func trigger_flash():
-    var flash_rect := get_tree().current_scene.get_node("PostFX/GunFlashRect")
+    var flash_rect := get_tree().current_scene.get_node("Game/PostFX/GunFlashRect")
     var mat := flash_rect.material as ShaderMaterial
     var uv = position / get_viewport_rect().size
 
