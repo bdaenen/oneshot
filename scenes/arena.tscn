@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://byf2u7ljjfhtx" path="res://scenes/AudioManager.tscn" id="10_41jku"]
 [ext_resource type="PackedScene" uid="uid://bxlg7kwf032ni" path="res://scenes/gui/score_board.tscn" id="13_8vbsj"]
 [ext_resource type="Script" uid="uid://hbf6d80k2xlc" path="res://autoload/ScoreTracker.gd" id="14_xsx6r"]
+[ext_resource type="PackedScene" uid="uid://dsok0qp3vg73n" path="res://scenes/gui/Portrait.tscn" id="15_a43o1"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oexds"]
 
@@ -227,6 +228,26 @@ size_flags_vertical = 3
 process_mode = 3
 wait_time = 10.0
 one_shot = true
+
+[node name="Portrait" parent="Game/UI" unique_id=752469870 node_paths=PackedStringArray("player_manager") instance=ExtResource("15_a43o1")]
+position = Vector2(6, 5)
+player_manager = NodePath("../../PlayerManager")
+
+[node name="Portrait2" parent="Game/UI" unique_id=461346824 node_paths=PackedStringArray("player_manager") instance=ExtResource("15_a43o1")]
+position = Vector2(915, 5)
+device_index = 1
+player_manager = NodePath("../../PlayerManager")
+
+[node name="Portrait3" parent="Game/UI" unique_id=548717530 node_paths=PackedStringArray("player_manager") instance=ExtResource("15_a43o1")]
+position = Vector2(6, 470)
+device_index = 2
+player_manager = NodePath("../../PlayerManager")
+
+[node name="Portrait4" parent="Game/UI" unique_id=860487782 node_paths=PackedStringArray("attached_player", "player_manager") instance=ExtResource("15_a43o1")]
+position = Vector2(915, 471)
+device_index = 3
+attached_player = NodePath("../../TestPlayers/Player")
+player_manager = NodePath("../../PlayerManager")
 
 [node name="ScoreTracker" type="Node" parent="Game" unique_id=474596150]
 script = ExtResource("14_xsx6r")
