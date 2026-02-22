@@ -251,7 +251,6 @@ player_manager = NodePath("../../PlayerManager")
 
 [node name="ScoreTracker" type="Node" parent="Game" unique_id=474596150]
 script = ExtResource("14_xsx6r")
-max_score = 4
 metadata/_custom_type_script = "uid://hbf6d80k2xlc"
 
 [node name="IdleTimer" type="Timer" parent="Game" unique_id=1095846929]
