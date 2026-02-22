@@ -206,6 +206,7 @@ gun_scene = ExtResource("2_xdvfk")
 process_mode = 3
 
 [node name="ScoreBoard" parent="UI" unique_id=22598879 instance=ExtResource("13_8vbsj")]
+visible = false
 size_flags_horizontal = 3
 size_flags_vertical = 3
 

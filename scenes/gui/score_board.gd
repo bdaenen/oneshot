@@ -33,6 +33,6 @@ func _on_player_join(device_id: int, player: Player):
     new_row.material = player.get_player_material()
     rows.append(new_row)
 
-func _on_player_leave(device_id: int, _player: Player):
+func _on_player_leave(_device_id: int, _player: Player):
     print('player left, updating scoreboard')
     # TODO: do we even need to do this?
