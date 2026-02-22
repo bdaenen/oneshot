@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://d1vbtbvmnxcw6" path="res://assets/audio/gunshot2.wav" id="3_4tesi"]
 [ext_resource type="AudioStream" uid="uid://by3j2gkai7hsl" path="res://assets/audio/wall_hit.wav" id="4_151wy"]
 [ext_resource type="AudioStream" uid="uid://csfkqhk433p67" path="res://assets/audio/flesh_hit.wav" id="5_qb6qo"]
+[ext_resource type="AudioStream" uid="uid://bxy85lr6ifmel" path="res://assets/audio/gun_pickup.wav" id="6_qb6qo"]
 
 [node name="AudioManager" type="Node2D" unique_id=1884667075]
 script = ExtResource("1_hux41")
@@ -20,3 +21,7 @@ stream = ExtResource("4_151wy")
 
 [node name="FleshImpact" type="AudioStreamPlayer" parent="." unique_id=2103831721]
 stream = ExtResource("5_qb6qo")
+
+[node name="GunPickup" type="AudioStreamPlayer" parent="." unique_id=769087275]
+stream = ExtResource("6_qb6qo")
+volume_db = -7.906

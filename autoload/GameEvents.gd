@@ -6,6 +6,7 @@ signal player_connect(device: int, player: Player)
 signal player_disconnect(device: int, player: Player)
 signal player_hit(player_firing: Player, player_hit: Player, impact_pos: Vector2)
 signal gun_fired(player: Player, shot_dir: Vector2, impact_pos: Vector2, collider)
+signal gun_picked_up(player: Player)
 signal score_changed(score: Dictionary[int, int])
 @warning_ignore_restore("unused_signal")
 
