@@ -13,6 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://dr73xxyq6hm4i" path="res://assets/player/head_blink.png" id="9_lkdrv"]
 [ext_resource type="Texture2D" uid="uid://bk2cdryyop4mv" path="res://assets/gun.png" id="10_6eyey"]
 [ext_resource type="Texture2D" uid="uid://cim7u1ap6yq40" path="res://assets/player/head_dead.png" id="10_p7iby"]
+[ext_resource type="Texture2D" uid="uid://dgkkjhyh5cgcv" path="res://assets/progress_bar/progress_bar_empty.png" id="14_0rnld"]
+[ext_resource type="Texture2D" uid="uid://cqj7kr84kss4f" path="res://assets/progress_bar/progress_bar.png" id="15_srp4u"]
+[ext_resource type="Script" uid="uid://cibsww1cgsd8x" path="res://scenes/dodge_progress_bar.gd" id="16_srp4u"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_0rnld"]
 animations = [{
@@ -528,6 +531,24 @@ one_shot = true
 process_callback = 0
 wait_time = 3.0
 one_shot = true
+
+[node name="Control" type="Control" parent="." unique_id=1419384463]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -17.0
+offset_top = -39.0
+offset_right = -3.0
+offset_bottom = -36.0
+scale = Vector2(2, 2)
+
+[node name="DodgeProgressBar" type="TextureProgressBar" parent="Control" unique_id=1025033070]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 3.0
+texture_under = ExtResource("14_0rnld")
+texture_progress = ExtResource("15_srp4u")
+script = ExtResource("16_srp4u")
+metadata/_edit_lock_ = true
 
 [node name="SpriteManager" type="Node2D" parent="." unique_id=210201069]
 position = Vector2(1, 5)
