@@ -12,4 +12,4 @@ func _process(_delta: float) -> void:
 
 
 func display(value: bool) -> void:
-    $CanvasLayer/Control.visible = value  # Propagate to Control
+    $CanvasLayer/PlayerJoinMessageControl.visible = value  # Propagate to Control

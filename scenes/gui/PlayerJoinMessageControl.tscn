@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dunphfpyvb6md"]
+
+[ext_resource type="Theme" uid="uid://bx7jrhq5cmbgv" path="res://themes/pixel_theme.tres" id="1_csawl"]
+[ext_resource type="Texture2D" uid="uid://dkaq38n3yvker" path="res://assets/buttons/x.png" id="2_jok2f"]
+
+[sub_resource type="Animation" id="Animation_1pb57"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_b32tw"]
+resource_name = "pulse"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.35, 1.0, 0.35]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_66gwk"]
+_data = {
+&"RESET": SubResource("Animation_1pb57"),
+&"pulse": SubResource("Animation_b32tw")
+}
+
+[node name="Control" type="Control" unique_id=475820963]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -40.0
+offset_right = 662.0
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1209600986]
+layout_mode = 0
+offset_right = 487.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=1819705822]
+layout_mode = 2
+theme = ExtResource("1_csawl")
+text = "Press"
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=503018797]
+layout_mode = 2
+texture = ExtResource("2_jok2f")
+stretch_mode = 3
+
+[node name="Label2" type="Label" parent="HBoxContainer" unique_id=1633058736]
+layout_mode = 2
+theme = ExtResource("1_csawl")
+text = "to join the game"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1822196047]
+libraries/ = SubResource("AnimationLibrary_66gwk")
+autoplay = &"pulse"

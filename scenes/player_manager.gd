@@ -2,8 +2,12 @@ extends Node2D
 class_name PlayerManager 
 
 @export var player_scene: PackedScene
+@export var idle_wait_time: float = 60.0
+@export var force_message: bool = false
 @export var max_players := 4
-@export var TestPlayers: Node2D
+
+@onready var idle_timer: Timer = $IdleTimer
+
 @onready var player_join_message: PlayerJoinMessage = $PlayerJoinMessage
 
 # device_id -> player instance
@@ -17,11 +21,18 @@ func _ready() -> void:
     Input.joy_connection_changed.connect(_on_joy_connection_changed)
     GameEvents.player_hit.connect(_on_player_hit)
     
+    # this does not really belong here, but it's the only reliable place where we can cheaply check input.
+    idle_timer.timeout.connect(_on_idle)
+    idle_timer.wait_time = idle_wait_time
+    idle_timer.start()
+    
 func _process(_delta: float) -> void:
-    if len(device_to_player.keys()) < num_connected_controllers:
+    # print(idle_timer.time_left)
+    var player_count := len(device_to_player.keys())
+    if player_count == 0 or player_count < num_connected_controllers:
         player_join_message.display(true)
     else:
-        player_join_message.display(false)
+        player_join_message.display(force_message)
 
 func _on_joy_connection_changed(device: int, connected: bool) -> void:
     if connected:
@@ -37,7 +48,20 @@ func _on_joy_connection_changed(device: int, connected: bool) -> void:
             device_to_player.erase(device)
             device_to_slot.erase(device)
 
+func _is_intentional_joypad_event(event) -> bool:
+    if (event is InputEventJoypadMotion) or (event is InputEventJoypadButton):
+        if event is InputEventJoypadMotion:
+            var motion_event = event as InputEventJoypadMotion
+            if motion_event.axis_value >= 0.1:
+                return true
+        else:
+            return true
+    return false
+
 func _input(event: InputEvent) -> void:
+    if _is_intentional_joypad_event(event):
+        idle_timer.start()
+    
     # Join on any button press from an unassigned device.
     if event is InputEventJoypadButton:
         var jb := event as InputEventJoypadButton
@@ -46,7 +70,7 @@ func _input(event: InputEvent) -> void:
                 var joined_successfully: bool = _try_join(jb.device)
                 if (joined_successfully):
                     GameEvents.player_connect.emit(jb.device, device_to_player.get(jb.device))
-                # swallow so UI doesn't also react
+                # swallow event so UI doesn't also react
                 get_viewport().set_input_as_handled()
                 return
 
@@ -77,7 +101,7 @@ func _try_join(device: int) -> bool:
     
     return true
 
-func _spawn_player(device_id: int, player_slot: int) -> void:
+func _spawn_player(device_id: int, player_slot: int) -> Player:
     var p: Player = player_scene.instantiate()
     p.device_id = device_id
     p.player_slot = player_slot
@@ -91,7 +115,8 @@ func _spawn_player(device_id: int, player_slot: int) -> void:
     
     device_to_player[device_id] = p
     device_to_slot[device_id] = player_slot
-    p.respawn_timer.timeout.connect(_respawn_player.bind(p))    
+    p.respawn_timer.timeout.connect(_respawn_player.bind(p))
+    return p
 
 func _next_free_slot() -> int:
     var used := {}
@@ -146,6 +171,9 @@ func _is_spawn_position_available(
     return false
 
 
-func _respawn_player(player: Player):
+func _respawn_player(player: Player) -> Player:
     player.queue_free()
-    _spawn_player(player.device_id, player.player_slot)
+    return _spawn_player(player.device_id, player.player_slot)
+
+func _on_idle():
+    GameEvents.game_idle.emit()

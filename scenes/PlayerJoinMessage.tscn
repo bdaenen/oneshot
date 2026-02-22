@@ -1,81 +1,11 @@
 [gd_scene format=3 uid="uid://bgmwrus3pc64w"]
 
 [ext_resource type="Script" uid="uid://bg4dr2qarbtru" path="res://scenes/player_join_message.gd" id="1_1pb57"]
-[ext_resource type="Theme" uid="uid://bx7jrhq5cmbgv" path="res://themes/pixel_theme.tres" id="1_8v4or"]
-[ext_resource type="Texture2D" uid="uid://dkaq38n3yvker" path="res://assets/buttons/x.png" id="2_1pb57"]
-
-[sub_resource type="Animation" id="Animation_1pb57"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:modulate:a")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [1.0]
-}
-
-[sub_resource type="Animation" id="Animation_b32tw"]
-resource_name = "pulse"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:modulate:a")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.35, 1.0, 0.35]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_66gwk"]
-_data = {
-&"RESET": SubResource("Animation_1pb57"),
-&"pulse": SubResource("Animation_b32tw")
-}
+[ext_resource type="PackedScene" uid="uid://dunphfpyvb6md" path="res://scenes/gui/PlayerJoinMessageControl.tscn" id="2_8v4or"]
 
 [node name="PlayerJoinMessage" type="Node2D" unique_id=1478487870]
 script = ExtResource("1_1pb57")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1993581420]
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=659284555]
-layout_mode = 3
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 40.0
-offset_top = -40.0
-offset_right = 662.0
-grow_vertical = 0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control" unique_id=155264685]
-layout_mode = 0
-offset_right = 487.0
-offset_bottom = 40.0
-
-[node name="Label" type="Label" parent="CanvasLayer/Control/HBoxContainer" unique_id=52949017]
-layout_mode = 2
-theme = ExtResource("1_8v4or")
-text = "Press"
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/HBoxContainer" unique_id=494847863]
-layout_mode = 2
-texture = ExtResource("2_1pb57")
-stretch_mode = 3
-
-[node name="Label2" type="Label" parent="CanvasLayer/Control/HBoxContainer" unique_id=1930243338]
-layout_mode = 2
-theme = ExtResource("1_8v4or")
-text = "to join the game"
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Control" unique_id=1021113678]
-libraries/ = SubResource("AnimationLibrary_66gwk")
-autoplay = &"pulse"
+[node name="PlayerJoinMessageControl" parent="CanvasLayer" unique_id=475820963 instance=ExtResource("2_8v4or")]

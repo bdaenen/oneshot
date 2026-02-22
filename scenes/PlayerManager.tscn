@@ -7,3 +7,7 @@
 script = ExtResource("1_kxetu")
 
 [node name="PlayerJoinMessage" parent="." unique_id=1478487870 instance=ExtResource("2_6008l")]
+
+[node name="IdleTimer" type="Timer" parent="." unique_id=821063396]
+wait_time = 20.0
+one_shot = true

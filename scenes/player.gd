@@ -3,6 +3,7 @@ class_name Player
 @export var device_id: int = -1
 @export var player_slot: int = 1
 @export var bullet_impact_scene: PackedScene  # TODO get this from the equipped gun
+@onready var sprite_body: Sprite2D = $SpriteManager/Body
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var dodge_timer: Timer = $DodgeTimer
@@ -123,7 +124,7 @@ func _process_movement(delta):
         else:
             animation_player.play("walk-left")
     else:
-        animation_player.play("idle")
+        animation_player.play("idle-right" if sprite_body.flip_h else "idle-left")
     #if (move.length() > 0.1):
         #last_move_dir = move.normalized()
 #
