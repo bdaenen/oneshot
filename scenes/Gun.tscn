@@ -38,6 +38,10 @@ shape = SubResource("RectangleShape2D_h5px7")
 [node name="BadCollisionRespawnTimer" type="Timer" parent="." unique_id=618281053]
 one_shot = true
 
+[node name="AreaActivationDelayTimer" type="Timer" parent="." unique_id=1190216305]
+wait_time = 0.5
+one_shot = true
+
 [connection signal="body_entered" from="." to="." method="_on_rigid_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_rigid_body_exited"]
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
