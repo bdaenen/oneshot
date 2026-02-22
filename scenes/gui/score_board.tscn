@@ -6,15 +6,12 @@
 [ext_resource type="FontFile" uid="uid://cib61gypod66" path="res://assets/fonts/04B_03__.TTF" id="3_6tt0m"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6tt0m"]
-bg_color = Color(0, 0, 0, 0.49411765)
+bg_color = Color(0, 0, 0, 0.7058824)
 border_width_left = 8
 border_width_top = 8
 border_width_right = 8
 border_width_bottom = 8
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
+border_color = Color(0.43529412, 0.20784314, 0.16470589, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xqybt"]
 shader = ExtResource("2_pivj0")
