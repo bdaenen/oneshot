@@ -183,7 +183,7 @@ theme_override_constants/margin_bottom = 0
 [node name="Label" type="Label" parent="Game/TutorialManager/TutorialGun/nodes/UI/MarginContainer/VBoxContainer/MarginContainer" unique_id=723735377]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "How to play"
+text = "How to play ONESHOT"
 label_settings = SubResource("LabelSettings_0yld0")
 
 [node name="CurrentLabel" type="MarginContainer" parent="Game/TutorialManager/TutorialGun/nodes/UI/MarginContainer/VBoxContainer" unique_id=266500850]
