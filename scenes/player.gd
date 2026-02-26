@@ -183,9 +183,11 @@ func _process_rotation(delta):
             if cos(hand.rotation) >= 0:
                 gun_sprite_2d.flip_v = false
                 gun_sprite_2d.offset.y = -12
+                gun_origin.position = Vector2(-21, -6)
             else:
                 gun_sprite_2d.flip_v = true
                 gun_sprite_2d.offset.y = -5
+                gun_origin.position = Vector2(-21, 0)
 
 func _apply_deadzone(v: float, dz: float) -> float:
     return 0.0 if abs(v) < dz else v
